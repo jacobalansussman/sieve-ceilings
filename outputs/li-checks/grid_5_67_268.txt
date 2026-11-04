@@ -1,0 +1,10 @@
+grid: tau=5/67 N=268  theta*N=96.000 T*N=124.000 nu*N=28.000
+  k=2: grid vectors 107, in S 78, max F 0 at (28, 240), min F -1
+  k=3: grid vectors 2914, in S 999, max F 0 at (28, 28, 212), min F -2
+  k=4: grid vectors 28978, in S 1707, max F 0 at (28, 28, 28, 184), min F -3
+  k=5: grid vectors 116875, in S 741, max F 0 at (30, 30, 30, 35, 143), min F -2
+  k=6: grid vectors 189509, in S 227, max F -12 at (40, 40, 47, 47, 47, 47), min F -15
+  k=7: grid vectors 108869, in S 0, max F None at None, min F None
+  k=8: grid vectors 15765, in S 0, max F None at None, min F None
+  k=9: grid vectors 201, in S 0, max F None at None, min F None
+python3 -I $S grid 5/67 268 9  10.12s user 0.13s system 99% cpu 10.252 total

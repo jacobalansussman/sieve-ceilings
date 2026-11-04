@@ -1,0 +1,708 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp constants from Ford\textendash Maynard sieve theory: primes of the form x\textasciicircum 2+(y\textasciicircum 2+1)\textasciicircum 2 and x\textasciicircum 3+2y\textasciicircum 3}, pdfauthor={Jacob Sussman}}
+\setlength{\parskip}{3pt}
+\sloppy
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+% Named statements (Lemma A, Theorem B, Lemma 4, ...): \begin{named}{Lemma A} ... \end{named}
+\newcommand{\thisnamedname}{}
+\newtheorem*{namedinner}{\thisnamedname}
+\newenvironment{named}[1]{\renewcommand{\thisnamedname}{#1}\begin{namedinner}}{\end{namedinner}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\providecommand{\cyrL}{\mathcal{L}}
+
+\title{Sharp constants from Ford--Maynard sieve theory:\\ primes of the form $x^2+(y^2+1)^2$ and $x^3+2y^3$}
+\author{Jacob Sussman}
+\date{3 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Merikoski proved that there are infinitely many primes of the form $x^2+(y^2+1)^2$; in Merikoski's weighted normalization the primes in $(X,2X]$ number at least $0.6$ times the expected count. I show that Merikoski's estimates give the constant $1-24I_5-\varepsilon$ for every $\varepsilon>0$, where
+\[
+I_5=\int_{\substack{x_1\le\dots\le x_5<1/4,\ x_1+x_2>1/3\\ x_1+\dots+x_5=1}}\frac{dx_1\,dx_2\,dx_3\,dx_4}{x_1x_2x_3x_4x_5}
+\quad\text{and}\quad 1-24I_5=0.963602464\ldots
+\]
+The proof uses only Merikoski's Type I and Type II estimates (Propositions 12 and 25) and the Siegel--Walfisz property of Merikoski's coefficients of the form (4.2), together with standard facts about primes. Merikoski states that property with a sketch of its proof; the result rests on it exactly as Merikoski's constant $0.6$ does. The constant is best possible for this information in the framework of Ford and Maynard: an explicit sequence satisfies Type I estimates up to $X^{3/4}$ and Type II estimates for factors in $[X^{1/4},X^{1/3}]$, and its weight on the primes is $1-24I_5$ times the expected one, up to an arbitrarily small error. The proof is a Harman-type sieve whose net weight, at the limit of Merikoski's ranges, is exactly zero on every number the Type II estimate cannot see, except on products of five primes below $X^{1/4}$ whose pairwise products all exceed $X^{1/3}$, where it is $-24$; a small patch handles Merikoski's actual ranges, at a cost that tends to $0$ with the margin $\eta$. The paper gives a rigorous enclosure of $1-24I_5$ and lists the computer checks. A last section treats Xiannan Li's primes $x^3+2y^3$ with $y$ about $x^{1-g}$, $0<g<5/67$. In Ford and Maynard's model, a Legendre sieve with one patch guarantees at least $0.7637$ times the expected count for all of Li's range; this constant is not shown to be best possible. I also outline, without writing it out in full, how the same sieve runs on Li's own estimates; that outline has been checked step by step, but it is not a proof.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The problem}
+Friedlander and Iwaniec \cite{FI98} proved that there are infinitely many primes of the form $a^2+b^4$. Merikoski \cite{Merikoski} extended this to the thinner sets $a^2+(b^2+1)^2$ and $a^2+(c^3+d^3)^2$. Like most results of this kind, Merikoski's proof has two parts. The arithmetic part gives estimates for the sequence: a Type I estimate (how the sequence is distributed in residue classes to moduli up to $X^{3/4-\eta}$) and a Type II estimate (bilinear sums $\sum\alpha(m)\beta(n)a_{mn}$ with $n$ between $X^{1/4+\eta}$ and $X^{1/3-\eta}$). The combinatorial part is a Harman sieve \cite{Harman} that turns these estimates into a lower bound for the number of primes. For the first set this gives (Merikoski's Theorem 24)
+\[
+\sum_{X<p\le 2X}a_p\ \ge\ 0.6\sum_{X<p\le 2X}b_p
+\]
+for large $X$, where $a_n$ counts representations $n=a^2+(b^2+1)^2$ with the weight $2b$ and $b_n$ is the comparison sequence of primitive representations as a sum of two squares (Section~\ref{sec:setup}). Merikoski remarks that ``the lower bounds have not been optimized and could be improved by more Buchstab iterations''.
+
+\subsection{The results}
+Let $I_5$ be the integral in the abstract: the $\mu$-mass (Section~\ref{sec:setup}) of the set
+\[
+R_5:=\{x_1\le x_2\le x_3\le x_4\le x_5<\tfrac14,\ x_1+x_2>\tfrac13,\ x_1+\dots+x_5=1\}.
+\]
+A number $n=p_1\cdots p_5$ with $X<n\le2X$ has this five-prime shape when its five prime factors are all below $X^{1/4}$ and every product of two of them exceeds $X^{1/3}$. (These are conditions on the ratios $\log p_i/\log X$, whose sum $\log n/\log X$ tends to $1$; the vector $v(n)$ of these ratios is defined in Section~\ref{sec:setup}.) Then no divisor of $n$ lies in $[X^{1/4},X^{1/3}]$: one prime is below $X^{1/4}$, two primes are above $X^{1/3}$, three primes are above $X^{1/2}$.
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon>0$ there is $X_0(\varepsilon)$ such that for all $X\ge X_0(\varepsilon)$
+\[
+\sum_{X<p\le 2X}a_p\ \ge\ (1-24I_5-\varepsilon)\sum_{X<p\le 2X}b_p ,
+\]
+where $1-24I_5\in[0.963602464048102,\ 0.963602464217826]$. More explicitly, if Merikoski's Propositions 12 and 25 hold with a margin $\eta$, $0<\eta\le10^{-4}$, then $\sum_{X<p\le2X}a_p\ge(0.963602464-8.17\cdot10^{6}\,\eta-o(1))\sum_{X<p\le2X}b_p$.
+\end{theorem}
+
+So the primes $p=a^2+(b^2+1)^2$ in $(X,2X]$, each counted with Merikoski's weight, number at least $0.963602464-\varepsilon$ times the expected count, against $0.6$ in \cite{Merikoski}. The statement is in Merikoski's own weighted normalization; it is not a statement about the unweighted count (Remark in Section~\ref{sec:proof1}). The explicit form is positive only when $\eta<1.18\cdot10^{-7}$, and it exceeds $0.6$ only when $\eta<4.46\cdot10^{-8}$; the slope $8.17\cdot10^6$ is crude (Remarks in Section~\ref{sec:proof1}).
+
+Like Merikoski's Theorem 24, Theorem~\ref{thm:main} rests on the Siegel--Walfisz property of the coefficients of the form (4.2), which Merikoski states with a sketch of the proof \cite[\S4]{Merikoski} ((M3) in Section~\ref{sec:inputs}). Every coefficient to which it is applied here is literally of that form (Lemma 4).
+
+The constant cannot be improved with the same information. Write $P=(\gamma,\theta,\nu)$ for Type I information up to $X^{\gamma}$ and Type II information for factors in $[X^\theta,X^{\theta+\nu}]$, in the general form (I), (II) of Ford and Maynard \cite{FM} (recalled in Section~\ref{sec:ceiling}), and $C^-(P)$ for the largest constant that every sequence with this information is guaranteed to have. Merikoski's estimates are of this kind (except that the Type II estimate is for coefficients of a special form, as Ford and Maynard note in a footnote to their Table~1; see Section~\ref{sec:ceiling}) at $P_\eta=(\tfrac34-\eta,\tfrac14+\eta,\tfrac1{12}-2\eta)$ for every small $\eta>0$, and the information at the limit point $P_0=(\tfrac34,\tfrac14,\tfrac1{12})$ implies the information at every $P_\eta$ (Ford and Maynard list $P_0$ for Merikoski's theorem in their Table~1).
+
+\begin{theorem}\label{thm:ceiling}
+$C^-(\tfrac34,\tfrac14,\tfrac1{12})\le1-24I_5$. That is, for every $\delta>0$ there are non-negative sequences satisfying the Type I estimate (I) with $\gamma=\tfrac34$ and the Type II estimate (II) on $[\tfrac14,\tfrac13]$ whose weight on the primes is at most $1-24I_5+\delta$ times that of the comparison sequence.
+\end{theorem}
+
+Theorems \ref{thm:main} and \ref{thm:ceiling} together, with Ford and Maynard's general lower-bound theorem \cite[Theorem 7.3]{FM} applied to the sieve of this paper (Remarks in Section~\ref{sec:proof1}), give
+\[
+\lim_{\eta\to0^+}C^-(P_\eta)=C^-(P_0)=1-24I_5 .
+\]
+So $0.963602464\ldots$ is the exact limit of what Type I/II arguments with Merikoski's ranges can prove. Theorem~\ref{thm:main} reaches it with Merikoski's actual estimates, including their restrictions on the Type II coefficients. Theorem~\ref{thm:ceiling} is a statement in the Ford--Maynard model, where the comparison sequence is $b_n=1$ and the Type II estimate holds for all bounded coefficients; Section~\ref{sec:ceiling} explains why it applies to Merikoski's information and which step of that transfer is argued rather than written out.
+
+\emph{Primes $x^3+2y^3$.} Section~\ref{sec:li} applies the same method to Xiannan Li's theorem \cite{LiArxiv,Li} on primes $x^3+2y^3$ with $y$ about $x^{1-g}$, $0<g<\tfrac5{67}$. There, an explicit sieve (the Legendre sieve with one patch) has value at least $0.7637$ in Ford and Maynard's model, uniformly on Li's range (Theorem~\ref{thm:li-model}). Claim~L of Section~\ref{sec:li} transfers this to Li's own estimates: at least $0.7637$ times the expected number of these primes. Its proof is given only as an outline, which an independent checking agent went through step by step; it is not written out in full, so Claim~L is not proved here. Unlike Theorem~\ref{thm:main}, this constant is not shown to be best possible.
+
+\subsection{The idea}
+Following Ford and Maynard, give every integer $n$ with no prime factor below $X^{\nu}$ the score $(1\star g)(v(n))=\sum_{d\mid n}g(v(d))$, where $g$ is a function on vectors supported on sums at most $\gamma$. Every prime scores $1$. The Type I estimate controls the total score of all $n$; the Type II estimate controls the total score of the numbers with a divisor in $[X^\theta,X^{\theta+\nu}]$. If every other number (the numbers the Type II estimate cannot see) has score at most $0$, the total score of the primes is at least the total score of all numbers minus the visible part. Up to small errors, both of these are the same as for the comparison sequence. For the comparison sequence the difference is the expected number of primes plus the total score of its invisible numbers, and that total is the expected number of primes times the integral $\int(1\star g)\,d\mu$ over the invisible shapes. This integral is at most $0$; it is the loss, and the art is in choosing $g$ to make it as close to $0$ as possible.
+
+I choose a sieve $g^{**}$ with eight non-zero rows besides $g(\emptyset)=1$ (Section~\ref{sec:gss}) for which, at the limit point of Merikoski's ranges, the score is \emph{exactly zero} on every invisible shape except one: the five-prime shape $R_5$, where it is $-24$. Here $24=4!$ is the truncated Linnik value of five pieces of Ford and Maynard, and this value is forced. The loss is therefore $24\,\mu(R_5)=24I_5\approx0.0364$. The same five-prime shape gives the impostor of Theorem~\ref{thm:ceiling}: delete the five-prime numbers (the Type II estimate cannot see them) and repair the Type I estimate by Ford and Maynard's fragmentation relation. Two further steps make this a proof for Merikoski's actual sequence. First, a bridge (Theorem B, Sections~\ref{sec:bridge}--\ref{sec:bridgeproofs}) from Merikoski's Propositions 12 and 25 to the score integral; every Type II sum in it has coefficients literally of Merikoski's form (4.2), so Merikoski's Siegel--Walfisz statement applies exactly as stated. Second, a patch of the sieve (Section~\ref{sec:patch}) for Merikoski's slightly narrower ranges $P_\eta$; it costs $O(\eta)$.
+
+\subsection{Credits}
+All arithmetic input is Jori Merikoski's \cite{Merikoski}: the sequences, the Type I and Type II estimates, the Siegel--Walfisz property of coefficients of the form (4.2), and the Harman-sieve scheme the bridge follows. The sieve method is Glyn Harman's \cite{Harman}. The framework (the functions $1\star g$, the constants $C^\pm$, the truncated Linnik function, the fragmentation relation and the construction of sequences behind Theorem~\ref{thm:ceiling}) is Kevin Ford and James Maynard's \cite{FM}. What is new here is the sieve $g^{**}$ with exact cancellation on the invisible numbers (Lemma G), the bridge over all invisible shapes rather than Ford and Maynard's set $\mathcal H$ (Theorem B), the patch for the margin (Lemma P), the identification of the five-prime shape as the obstruction, and the resulting constant. I found no constant above $0.6$ for this problem in the literature; Ford and Maynard's Table~1 lists this point without computing the constant.
+
+For Section~\ref{sec:li} the arithmetic input is Xiannan Li's \cite{LiArxiv}: the Type I and Type II estimates and the prime ideal sums for the comparison sequence, and, through that paper, Roger Heath-Brown's method for $x^3+2y^3$ \cite{HB01} (the boxing of prime sizes, the Fundamental Lemma step and an upper-bound sieve). What is new there is the patched Legendre sieve with the proof of its sign (Lemma L1), the two-piece lemma (Lemma L2), the rigorous values of Theorem~\ref{thm:li-model}, and the outline of Claim~L.
+
+\subsection{Organization}
+Section~\ref{sec:setup} sets up notation. Section~\ref{sec:inputs} quotes Merikoski's estimates exactly. Sections~\ref{sec:bridge} and \ref{sec:bridgeproofs} prove Theorem B. Section~\ref{sec:gss} defines $g^{**}$ and states Lemma G (proved in Appendix~\ref{app:G}). Sections~\ref{sec:patch} and \ref{sec:valueM} treat the margin, and Section~\ref{sec:proof1} proves Theorem~\ref{thm:main}. Section~\ref{sec:ceiling} proves Theorem~\ref{thm:ceiling}. Section~\ref{sec:numerics} describes the numerical work. Section~\ref{sec:thm2} discusses Merikoski's second theorem, Section~\ref{sec:li} treats Li's primes $x^3+2y^3$, and Section~\ref{sec:other} discusses other problems.
+
+\subsection*{How this paper was written}
+I did this work with the help of AI agents (Anthropic's Claude). They ran the literature searches, wrote proofs and the computer checks with me, and checked each other independently: separate checking agents re-derived the proofs step by step and recomputed the numbers with programs of their own. I directed the work and am responsible for the result. No person has yet read the proofs line by line, and no person has read Section~\ref{sec:li} at all; its outline of Claim~L has so far been checked only by such an agent. I would welcome a reading, above all of Sections~\ref{sec:bridge}--\ref{sec:bridgeproofs} (Theorem B), Section~\ref{sec:ceiling} (the ceiling and how it applies to Merikoski's information) and Section~\ref{sec:li}.
+
+\section{Set-up and notation}\label{sec:setup}
+\subsection{Merikoski's sequences}
+Here and below [M] is Merikoski's paper \cite{Merikoski}; the numbering is that of arXiv:2112.03617v3.
+With $\kappa_1>0$ the explicit constant of [M],
+\[
+a_n:=a^{(1)}_n=\kappa_1\sum_{\substack{n=a^2+(b^2+1)^2\\ (a,b^2+1)=1,\ b>0}}2b,\qquad
+b_n:=\sum_{\substack{n=a^2+b^2\\ (a,b)=1,\ b>0}}1 ,
+\]
+where $a,b$ run over integers. For a sequence $\mathcal C=(c_n)$, an integer $d\ge 1$ and $Z\ge 2$, \[S(\mathcal C_d,Z):=\sum_{\substack{n\sim X/d\\ (n,P(Z))=1}}c_{dn},\qquad P(Z)=\prod_{p<Z}p,\] where $n\sim Y$ means $Y<n\le 2Y$. $\mathcal A=(a_n)$, $\mathcal B=(b_n)$, $\mathcal C_1=\mathcal C$. Since a number $n\le 2X$ with no prime factor below $2X^{1/2}$ is $1$ or a prime, \[S(\mathcal A,2X^{1/2})=\sum_{X<p\le 2X}a_p,\qquad S(\mathcal B,2X^{1/2})=\sum_{X<p\le 2X}b_p .\] Merikoski's Theorem 24 is $S(\mathcal A,2X^{1/2})\ge 0.6\, S(\mathcal B,2X^{1/2})$ for large $X$.
+\subsection{Conventions}
+$X$ is large. $\eta$ is fixed with $0<\eta\le\eta_1:=\min(10^{-4},\eta_M)$, where $\eta_M>0$ is such that Merikoski's Propositions 12 and 25 hold for every $0<\eta\le\eta_M$ ([M] states them ``for any small $\eta>0$''). All implied constants and all $o(1)$ may depend on $\eta$ and on the sieve function $g$ fixed below, never on $X$.
+\[
+\theta:=\tfrac14+\eta,\quad T:=\tfrac13-\eta,\quad \nu:=\tfrac1{12}-2\eta,\quad \gamma:=\tfrac34-\eta,\quad
+W:=X^{1/(\log\log X)^2}.
+\]
+So $\nu=\gamma_1$ is Merikoski's Type II width, $D_1=X^{\gamma}$, and the Type II range for the small variable is $[X^{\theta},X^{T}]$. Note $13\nu>1+\eta$, since $\eta\le10^{-4}<1/324$.
+\begin{itemize}
+\item A positive integer is \textbf{$\nu$-rough} if all its prime factors are $\ge X^{\nu}$. Since $X^\nu>W$, $\nu$-rough implies $(n,P(W))=1$.
+\item For $d=p_1\cdots p_k$ with $p_1\le\dots\le p_k$ let $v(d):=(\log p_1/\log X,\dots,\log p_k/\log X)$ (a non-decreasing vector; $v(1)=\emptyset$). Its sum is $|v(d)|=\log d/\log X$.
+\item A \textbf{vector} is a finite non-decreasing tuple $x=(x_1\le\dots\le x_k)$ of reals, $k=\dim x\ge 0$; $|x|=\sum x_i$. For $I\subseteq[k]$, $x_I$ is the subvector $(x_i)_{i\in I}$ (in increasing order). ``Proper subsum'' means $|x_I|$ with $\emptyset\ne I\ne[k]$.
+\item For a function $g$ on vectors, $(1\star g)(x):=\sum_{I\subseteq[k]}g(x_I)$ (Ford-Maynard, Definition 7.1).
+\item $\mu$ is the measure on vectors with $|x|=1$ given, on vectors of dimension $k\ge 2$, by $dx_1\cdots dx_{k-1}/(x_1\cdots x_k)$ on $\{x_1\le\dots\le x_k\}$ with $x_k=1-x_1-\dots-x_{k-1}$, summed over $k$.
+\item The set of \textbf{invisible shapes} is \[H_{\rm over}(P_\eta):=\{x:\ |x|=1,\ \dim x\ge 2,\ x_i\ge\nu\ \forall i,\ \text{no proper subsum in }[\theta,T]\}.\] For a $\nu$-rough square-free $n$ with at least two prime factors, ``$v(n)$ has no proper subsum in $[\theta,T]$'' means exactly: \textbf{no divisor of $n$ lies in Merikoski's Type II range $[X^\theta,X^T]$.}
+\item A \textbf{polyhedron} in $\mathbb R^k$ is a finite intersection of open or closed half-spaces $\{x: L(x)<\tau\}$ or $\{x:L(x)\le\tau\}$ ($L$ linear). It is convex.
+\end{itemize}
+\section{What is used from Merikoski, quoted}\label{sec:inputs}
+\textbf{(M1) Proposition 25}, case $j=1$: ``Let $D_1:=X^{3/4-\eta}$ ... and let $U_j\le D_j$. Let $W=X^{1/(\log\log x)^2}$. Then for any bounded coefficients $\alpha(m)$ supported on $(m,P(W))=1$ we have \[\sum_{m\sim U_j}\alpha(m)S(\mathcal A^{(j)}_m,X^{\gamma_j})=\sum_{m\sim U_j}\alpha(m)S(\mathcal B_m,X^{\gamma_j})+O_{\eta,C}(X/\log^C X).\text{''}\] Here $\gamma_1=1/3-1/4-2\eta=1/12-2\eta$ and $\eta>0$ is small.
+
+\textbf{(M2) Proposition 12}, case $j=1$: ``Let $W=X^{1/(\log\log X)^2}$. For $j\in\{1,2\}$ let $M_jN_j\asymp X$ and for any small $\eta>0$ let $X^{1/4+\eta}\ll N_1\ll X^{1/3-\eta}$ ... Let $\alpha(m)$ and $\beta(n)$ be bounded coefficients. Assume that $\beta(n)$ is supported on square-free numbers with $(n,P(W))=1$ and satisfies the Siegel-Walfisz property (4.1) and assume that $\alpha(m)$ is supported on $(m,P(W))=1$. Then for any $C>0$ \[\sum_{m\sim M_j,\ n\sim N_j}\alpha(m)\beta(n)(a^{(j)}_{mn}-b_{mn})\ll_{\eta,C}X\log^{-C}X.\text{''}\]
+
+\textbf{(M3) The Siegel-Walfisz property for coefficients with a large prime factor}. Definition 1 defines property (4.1) for coefficients $\beta(n)$ supported on $n\sim N$ (equidistribution of $\beta(|z|^2)$, $z\in\mathbb Z[i]$, in residue classes modulo $d=\log^{O(1)}N$ and in smooth polar boxes, with error $O_C(N\log^{-C}N)$). Merikoski then states: ``For all coefficients $\beta(n)$ that we consider this property follows by standard arguments (similar to [6, Section 16]). More precisely, we will need this for $\beta(n)$ which have a large prime factor, that is, for $\beta(n)$ such that for some $PK\asymp N$ with $P\gg W$ and for some divisor bounded coefficients $\gamma(k)$ supported on $(k,P(W))=1$ we have \[\beta(n)=\psi_N(n)\sum_{\substack{n=pk\\ p\equiv 1\,(4)\\ k\sim K}}\gamma(k).\text{''}\qquad(4.2)\] and [M] sketches the proof (via Hecke characters of $\mathbb Z[i]$ and the Siegel--Walfisz bound of Friedlander and Iwaniec \cite[Lemma 16.1]{FI98}; reference [6] of [M] is \cite{FI98}). Here $\psi_N(n)=\psi(n/N)$; [M] does not specify $\psi$ in (4.2), and I read it, as in Definition 1 of [M] and in the use of (4.2) in [M, \S7], as a smooth weight ``as in Section 3.1'' with $\delta^{-1}=\log^{O(1)}N$: $\psi\ge 0$ smooth, supported on $[1-\delta,1+\delta]$, $|\psi^{(r)}|\ll_r\delta^{-r}$. Merikoski uses exactly this claim to finish the proof of Proposition 25 (``\dots which is as in (4.2) and thus satisfies the Siegel-Walfisz property (4.1)''). \textbf{(M3) is used only for coefficients that are literally of the form (4.2)} (Lemma 4 below).
+
+\emph{Uniformity.} As in Merikoski's own applications (Merikoski applies Proposition 12 to $\log^{O(1)}X$ different pairs $(\alpha,\beta)$ in the proof of Proposition 25 and in [M, \S7.1]), the implied constant in (M2) depends only on $\eta$, $C$, the sup norms of $\alpha,\beta$ and the constants in (4.1); for coefficients of the form (4.2) the latter depend only on the divisor bound for $\gamma$ and the constants in $|\psi^{(r)}|\ll_r\delta^{-r}$. All applications below have such bounds uniformly.
+
+\textbf{Elementary facts used} (standard; not from [M]).
+\begin{itemize}
+\item (E1) \emph{Supports.} If $a_n>0$ then $n=a^2+c^2$ with $(a,c)=1$ ($c=b^2+1$); if $b_n>0$ then $n=a^2+b^2$ with $(a,b)=1$. In both cases every odd prime factor of $n$ is $\equiv 1\pmod 4$. Also $a_n,b_n\ge 0$.
+\item (E2) If $n=p_1\cdots p_k$ with distinct primes $p_i\equiv 1\pmod 4$, then $b_n=2^{k+1}$ (the primitive representations $n=a^2+b^2$, $(a,b)\in\mathbb Z^2$, number $4\cdot 2^k$; none has $b=0$; half have $b>0$). For every $n$, $b_n\le r_2(n)\le 4\tau(n)$.
+\item (E3) Prime number theorem for primes $\equiv1\pmod 4$: $\pi(y;4,1)=\tfrac12{\rm li}(y)+O(y\exp(-c\sqrt{\log y}))$. Hence $\sum_{X<p\le 2X}b_p=4(\pi(2X;4,1)-\pi(X;4,1))=(2+o(1))X/\log X$.
+\item (E4) Mertens for primes $\equiv 1\pmod 4$: $\sum_{p\le y,\,p\equiv1(4)}1/p=\tfrac12\log\log y+c_0+O(1/\log y)$; and $\sum_{p\le y}1/p=\log\log y+c_1+O(1/\log y)$.
+\item (E5) Brun--Titchmarsh in the form of Montgomery and Vaughan \cite[Theorem 2]{MV73} (its case of modulus $1$): $\pi(x+y)-\pi(x)\le 2y/\log y$ for all $x\ge 1$, $y>1$.
+\item (E6) $\tau(m)\ll_\epsilon m^{\epsilon}$. A $\nu$-rough $n\le 2X$ has at most $12$ prime factors counted with multiplicity (as $13\nu>1+\log 2/\log X$), so $\tau(n)\le 2^{12}$.
+\end{itemize}
+\section{Theorem B: the bridge from Merikoski's estimates to sieve weights}\label{sec:bridge}
+\begin{named}{Theorem B}
+Let $0<\eta\le\eta_1$. Let $g$ be a real function on vectors with all parts $\ge\nu$ such that
+\begin{itemize}
+\item \textbf{(G1)} $g(\emptyset)=1$;
+\item \textbf{(G2)} $g$ is bounded, and $g(y)=0$ whenever $|y|>\gamma$;
+\item \textbf{(G3)} for each $j\ge1$, $g$ restricted to vectors of dimension $j$ is a finite linear combination of indicator functions of polyhedra in $\mathbb R^j$;
+\item \textbf{(H)} there is $\varepsilon_0>0$ such that $(1\star g)(x)\le 0$ for every vector $x$ with $\dim x\ge 2$, all $x_i\ge\nu$, $1<|x|\le 1+\varepsilon_0$, and no proper subsum in $[\theta,T]$.
+\end{itemize}
+Then, as $X\to\infty$, \[\sum_{X<p\le 2X}a_p\ \ge\ \Big(1+\int_{H_{\rm over}(P_\eta)}(1\star g)\,d\mu-o(1)\Big)\sum_{X<p\le 2X}b_p .\]
+\end{named}
+Only the Type II range $[X^\theta,X^T]$, the Type I level $X^\gamma$ and the sifting level $X^\nu$ of Merikoski's Propositions 12 and 25 enter. Ford and Maynard's Theorem 7.3 is not used, and no Type II estimate for general coefficients is used: every Type II sum below has coefficients of the special form Merikoski allows.
+\subsection{Step 1: the weighted sieve sum}
+Define $\alpha(d):=g(v(d))$ if $d$ is square-free and $\nu$-rough, and $\alpha(d):=0$ otherwise. By (G2), $\alpha$ is bounded and supported on $d\le X^\gamma=D_1$; it is supported on $(d,P(W))=1$. For $\mathcal C=(c_n)\in\{\mathcal A,\mathcal B\}$, since $(m,P(X^\nu))=1$ means that $m$ is $\nu$-rough,
+\[
+\sum_{d\ge1}\alpha(d)S(\mathcal C_d,X^\nu)=\sum_{d}\alpha(d)\sum_{\substack{m\sim X/d\\ m\ \nu\text{-rough}}}c_{dm}
+=\sum_{X<n\le 2X}c_n\widetilde H(n),\qquad \widetilde H(n):=\sum_{\substack{d\mid n\\ n/d\ \nu\text{-rough}}}\alpha(d).\tag{B.1}
+\]
+\subsection{Step 2: Proposition 25}
+Let $U_r:=D_12^{-r}$ for $1\le r\le R:=\lceil\log_2(2D_1)\rceil$; the intervals $(U_r,2U_r]$ are disjoint and cover $[1,D_1]$, and $U_r\le D_1$. Apply (M1) to $\alpha\cdot 1_{(U_r,2U_r]}$ (bounded, supported on $(m,P(W))=1$) with $\gamma_1=\nu$ and $C=3$, and sum over the $R\ll\log X$ blocks. With (B.1): \[\sum_{X<n\le 2X}a_n\widetilde H(n)=\sum_{X<n\le 2X}b_n\widetilde H(n)+O(X/\log^2X).\tag{B.2}\]
+\subsection{Step 3: the values of \texorpdfstring{$\widetilde H$}{H}, and the split into visible and invisible numbers}
+\begin{named}{Lemma A}
+Let $X<n\le 2X$.
+\begin{enumerate}
+\item If $n$ is not $\nu$-rough, then $\widetilde H(n)=0$.
+\item If $n$ is square-free and $\nu$-rough, then $\widetilde H(n)=(1\star g)(v(n))=:F(n)$.
+\item If $n=p$ is prime, then $\widetilde H(p)=1$.
+\item If $n$ is $\nu$-rough, then $|\widetilde H(n)|\le 2^{12}\sup|g|$.
+\end{enumerate}
+\end{named}
+\begin{proof}
+(1) A term $d$ with $\alpha(d)\ne0$ is $\nu$-rough; if $n/d$ is $\nu$-rough too, so is $n$. (2) Every divisor $d$ of $n$ is square-free and $\nu$-rough, and so is $n/d$; the divisors of $n$ correspond to the subvectors of $v(n)$, with $v(d)=v(n)_I$. (3) By (2), $\widetilde H(p)=g(\emptyset)+g(v(p))=1+0$, since $|v(p)|>1>\gamma$. (4) $|\widetilde H(n)|\le\tau(n)\sup|g|$ and (E6).
+\end{proof}
+
+\begin{named}{Lemma 1 (non-square-free numbers)}
+\[\sum_{\substack{X<n\le2X,\ n\ \nu\text{-rough}\\ n\text{ not square-free}}}(a_n+b_n)\ll X^{1-\nu/2}.\]
+\end{named}
+\begin{proof}
+Such an $n$ has $p^2\mid n$ for a prime $p\ge X^\nu$; write $n=p^2m$, $m$ $\nu$-rough.
+
+\emph{The $a$-side, $m=1$.} Then $a^2+c^2=p^2$ with $c=b^2+1\le(2X)^{1/2}$. For fixed $b$, $(p-a)(p+a)=c^2$, so there are at most $2\tau(c^2)\ll X^{\epsilon}$ pairs $(a,p)$. With weight $2b\le 2(2X)^{1/4}$ and $b\le(2X)^{1/4}$, the total is $\ll X^{1/2+\epsilon}$.
+
+\emph{The $a$-side, $m>1$.} Then $m\ge X^\nu$, so $p\le(2X^{1-\nu})^{1/2}$. In $a_n$, $(a,c)=1$ with $c=b^2+1$. If $p\mid c$ then $p\mid a^2$, so $p\mid a$, contradicting $(a,c)=1$; so $p\nmid c$, and $a^2\equiv-c^2\pmod{p^2}$ has at most two solutions modulo $p^2$ ($p$ odd). For fixed $b$ the number of $a$ with $|a|\le(2X)^{1/2}$ is at most $2(2(2X)^{1/2}/p^2+1)$. Multiplying by $2b\le 2(2X)^{1/4}$ and summing over $b\le(2X)^{1/4}$ gives $\ll X/p^2+X^{1/2}$ for each $p$. Summing over $X^\nu\le p\le(2X^{1-\nu})^{1/2}$ gives $\ll X^{1-\nu}+X^{1-\nu/2}$. (The coprimality condition in $a_n$ is needed here.)
+
+\emph{The $b$-side.} $b_n\le 4\tau(n)\le 2^{14}$ by (E2), (E6), and the number of $n\le 2X$ divisible by $p^2$ for some $p\ge X^\nu$ is $\le\sum_{p\ge X^\nu}2X/p^2\ll X^{1-\nu}$.
+\end{proof}
+
+\textbf{The split.} Let $\mathcal V$ be the set of square-free $\nu$-rough $n\in(X,2X]$ with at least two prime factors that have a divisor in $[X^\theta,X^T]$, and $\mathcal N$ the set of those that have none. For $n\in\mathcal N$ the vector $v(n)$ has dimension $\ge2$, parts $\ge\nu$, sum $|v(n)|=\log n/\log X\in(1,1+\log 2/\log X]$, and no proper subsum in $[\theta,T]$ (the divisors $1$ and $n$ are not in $[X^\theta,X^T]$). So by \textbf{(H)}, as soon as $\log2/\log X\le\varepsilon_0$, \[F(n)\le0\qquad(n\in\mathcal N).\tag{B.3}\] By Lemma A and Lemma 1, for $\mathcal C\in\{\mathcal A,\mathcal B\}$, \[\sum_{X<n\le2X}c_n\widetilde H(n)=\sum_{X<p\le2X}c_p+\sum_{n\in\mathcal V}c_nF(n)+\sum_{n\in\mathcal N}c_nF(n)+O(X^{1-\nu/2}).\tag{B.4}\]
+The two remaining facts are proved in Section~\ref{sec:bridgeproofs}:
+\begin{named}{Proposition B1 (Type II on the visible numbers)}
+\[\sum_{n\in\mathcal V}a_nF(n)=\sum_{n\in\mathcal V}b_nF(n)+O(X/\log^2X).\]
+\end{named}
+\begin{named}{Proposition B2 (the invisible numbers, $b$-side)}
+\[\sum_{n\in\mathcal N}b_nF(n)=\Big(\sum_{X<p\le2X}b_p\Big)\Big(\int_{H_{\rm over}(P_\eta)}(1\star g)\,d\mu+o(1)\Big).\]
+\end{named}
+\subsection{Proof of Theorem B from Propositions B1 and B2}
+By (B.4) for $\mathcal A$, then (B.3) with $a_n\ge0$, then (B.2) and Proposition B1, then (B.4) for $\mathcal B$, then Proposition B2 and (E3) ($\sum_p b_p\asymp X/\log X$):
+\[
+\begin{aligned}
+\sum_{X<p\le2X}a_p&=\sum_n a_n\widetilde H(n)-\sum_{\mathcal V}a_nF(n)-\sum_{\mathcal N}a_nF(n)+O(X^{1-\nu/2})\\
+&\ge\sum_n a_n\widetilde H(n)-\sum_{\mathcal V}a_nF(n)-O(X^{1-\nu/2})\\
+&=\sum_n b_n\widetilde H(n)-\sum_{\mathcal V}b_nF(n)+O(X/\log^2X)\\
+&=\sum_{X<p\le2X}b_p+\sum_{\mathcal N}b_nF(n)+O(X/\log^2X)\\
+&=\Big(1+\int_{H_{\rm over}(P_\eta)}(1\star g)\,d\mu+o(1)\Big)\sum_{X<p\le2X}b_p.\qquad\blacksquare
+\end{aligned}
+\]
+\section{Proofs of Propositions B1 and B2}\label{sec:bridgeproofs}
+\subsection{Cells}
+Let $\Delta_k:=\{x\in\mathbb R^k:\ \nu\le x_1<x_2<\dots<x_k\}$. A square-free $\nu$-rough $n$ with $k$ prime factors $p_1<\dots<p_k$ has $v(n)\in\Delta_k$ and $|v(n)|>1>\gamma$; and $k\le12$ by (E6).
+
+\begin{named}{Lemma C (cell decomposition)}
+For each $2\le k\le12$ there are finitely many triples $(E,S,c_E)$, with $E$ a polyhedron, $E\subseteq\Delta_k\cap\{\sum_i x_i>\gamma\}$, $\emptyset\ne S\subsetneq[k]$, $\theta\le\sum_{i\in S}x_i\le T$ on $E$, and $c_E\in\mathbb R$, and finitely many pairs $(E',c_{E'})$ with $E'\subseteq\Delta_k\cap\{\sum_ix_i>\gamma\}$ a polyhedron, such that for every square-free $\nu$-rough $n\in(X,2X]$ with $k$ prime factors \[1_{\mathcal V}(n)F(n)=\sum_{(E,S,c_E)}c_E1_E(v(n)),\qquad 1_{\mathcal N}(n)F(n)=\sum_{(E',c_{E'})}c_{E'}1_{E'}(v(n)),\] and for every $x\in\Delta_k$ with $|x|=1$: $\sum c_{E'}1_{E'}(x)=1_{H_{\rm over}(P_\eta)}(x)(1\star g)(x)$. Moreover every bounding hyperplane $\{L(x)=\tau\}$ of every $E'$ either has $L$ not proportional to $\sum_{i=1}^kx_i$, or is $\{\sum_ix_i=\gamma\}$.
+\end{named}
+\begin{proof}
+On $\{\sum x_i>\gamma\}$, (G2) gives $g(x)=0$, so $F(x)=(1\star g)(x)=\sum_{I\subsetneq[k]}g(x_I)$. By (G3) each $g(x_I)$ is a finite combination of indicators $1_\Pi(x_I)$, $\Pi$ a polyhedron in $\mathbb R^{|I|}$, and $x\mapsto1_\Pi(x_I)$ is the indicator of a polyhedron in $\mathbb R^k$ whose linear forms involve only the coordinates in $I$ (for $I=\emptyset$, $g(\emptyset)=1$). Enumerate the proper non-empty subsets $S_1,\dots,S_{2^k-2}$ of $[k]$ and write $\{\sum_{S_q}x\notin[\theta,T]\}=\{\sum_{S_q}x<\theta\}\sqcup\{\sum_{S_q}x>T\}$. Then
+\[
+1_{\mathcal V}\text{-region}=\bigsqcup_q\Big(\{\theta\le\textstyle\sum_{S_q}x\le T\}\cap\bigcap_{q'<q}\{\sum_{S_{q'}}x\notin[\theta,T]\}\Big),\qquad
+1_{\mathcal N}\text{-region}=\bigcap_q\{\textstyle\sum_{S_q}x\notin[\theta,T]\},
+\]
+and expanding the products gives finite disjoint unions of polyhedra, the ones in the $q$-th piece of the first union lying in $\{\theta\le\sum_{S_q}x\le T\}$ (take $S=S_q$). Multiply with the polyhedra of $F$ and intersect with $\Delta_k\cap\{\sum x>\gamma\}$. On $|x|=1$ the second identity reads $1[\text{no proper subsum in }[\theta,T]]\cdot\sum_{I\subsetneq[k]}g(x_I)=1_{H_{\rm over}}(x)(1\star g)(x)$, since $g(x)=0$. The forms used are: forms in the coordinates of a proper $I$; proper subsums; $x_{i+1}-x_i$; $x_1$; and $\sum x$ with $\tau=\gamma$. Only the last is proportional to $\sum_i x_i$.
+\end{proof}
+
+So, writing $n=p_1\cdots p_k$ with $p_1<\dots<p_k$,
+\[
+\sum_{n\in\mathcal V}c_nF(n)=\sum_{k=2}^{12}\sum_{(E,S,c_E)}c_E\,\Sigma(c;E),\qquad
+\Sigma(c;E):=\sum_{\substack{p_1<\dots<p_k\\ X<p_1\cdots p_k\le2X\\ v(p_1\cdots p_k)\in E}}c_{p_1\cdots p_k}.\tag{L1}
+\]
+Proposition B1 follows from (L1) and Lemma 3 below.
+\subsection{Counting prime tuples near a hyperplane}
+\begin{named}{Lemma 2}
+Let $k\le12$, let $L(\ell)=\sum_ic_i\ell_i\ne0$ be a fixed linear form on $\mathbb R^k$, $t\in\mathbb R$ and $(\log X)^{-2}\le w\le1$. The number of $k$-tuples of primes $(p_1,\dots,p_k)$ with $p_i\ge X^\nu/2$, $p_1\cdots p_k\le4X$ and $|L(\log p_1,\dots,\log p_k)-t|\le w$ is $\ll_{k,\nu,L}wX/\log X+X^{1-\nu/2}$.
+\end{named}
+\begin{proof}
+Pick $i$ with $c_i\ne0$ and fix the other primes, with product $Q\le 8X^{1-\nu}$. Then $\log p_i$ lies in an interval $[\tau,\tau+h]$, $h=2w/|c_i|$, and $X^\nu/2\le p_i\le4X/Q$. Let $x_0=\max(e^\tau,X^\nu/2)$; if $x_0>4X/Q$ there is no $p_i$. Otherwise $p_i\in[x_0,x_0+Y_0]$ with $Y_0:=x_0he^h\ge X^{\nu/2}$ (as $h\gg(\log X)^{-2}$), and (E5) gives at most $2Y_0/\log Y_0+1\le 16e^hhX/(Q\nu\log X)+1$ primes. Summing over the other primes: by (E4) $\sum1/Q\le(\sum_{X^\nu/2\le p\le8X}1/p)^{k-1}\le(\log(1/\nu)+1)^{k-1}$ for large $X$, and the number of $(k-1)$-tuples with $Q\le8X^{1-\nu}$ is $\le\sum_{m\le8X^{1-\nu}}\tau_{k-1}(m)\ll X^{1-\nu}(\log X)^{k}$.
+\end{proof}
+
+\subsection{The Type II sums on a cell}
+\begin{named}{Lemma 3}
+Let $2\le k\le12$, $\emptyset\ne S\subsetneq[k]$, and let $E\subseteq\Delta_k$ be a polyhedron with $\theta\le\sum_{i\in S}x_i\le T$ on $E$. Then $\Sigma(a;E)=\Sigma(b;E)+O(X/\log^2X)$.
+\end{named}
+\begin{proof}
+For a $k$-tuple of primes $p$ write $\ell(p):=(\log p_1,\dots,\log p_k)$, and let \[\mathcal R:=\{\ell\in\mathbb R^k:\ \ell/\log X\in E,\ \log X<\textstyle\sum_i\ell_i\le\log 2X\}.\] The conditions on $p$ in $\Sigma(c;E)$ say exactly $\ell(p)\in\mathcal R$ (increasing order is part of $E$). $\mathcal R$ is a polyhedron; its bounding hyperplanes are those of $E$ (scaled by $\log X$) and $\{\sum\ell_i=\log X\}$, $\{\sum\ell_i=\log2X\}$. Their number and their forms depend only on $E$.
+
+\emph{(a) Coordinates and a smooth partition.} Fix $i_0\in S$ and let $y=\Lambda\ell$ be the invertible linear change of coordinates $y_i=\ell_i$ ($i\ne i_0$), $y_{i_0}=\sum_{i\in S}\ell_i$. Fix $\varphi\in C^\infty(\mathbb R)$, $\varphi\ge0$, supported in $[-1,1]$, with $\sum_{j\in\mathbb Z}\varphi(u-j)=1$ for all $u$ (for example $\varphi=1_{[-1/2,1/2)}*\rho$ with $\rho\ge0$ smooth, supported in $[-1/2,1/2]$, $\int\rho=1$). Put $\lambda:=1/\log X$ and, for $j\in\mathbb Z^k$,
+\[
+w_j(p):=\prod_{i=1}^k\varphi\big((\Lambda\ell(p))_i/\lambda-j_i\big),\qquad
+Q_j:=\{\ell:\ |(\Lambda\ell)_i-\lambda j_i|\le\lambda\ \ \forall i\}.
+\]
+Then $\sum_jw_j\equiv1$, $0\le w_j\le1$, and $w_j(p)\ne0$ only if $\ell(p)\in Q_j$. Each $Q_j$ is closed and convex; it is a product $Q_j=Q_j^S\times Q_j^{S^c}$ of a set of $(\ell_i)_{i\in S}$ and a set of $(\ell_i)_{i\notin S}$; any two of its points differ by at most $2k\lambda$ in every coordinate $\ell_i$; and every $\ell$ lies in at most $3^k$ sets $Q_j$. Now \[\Sigma(c;E)=\sum_j\Sigma_j(c),\qquad\Sigma_j(c):=\sum_{p:\ \ell(p)\in\mathcal R}w_j(p)c_{p_1\cdots p_k}\] (sums over $k$-tuples of primes), and only $j$ with $Q_j\cap\mathcal R\ne\emptyset$ contribute. For those, every $y_i\in[0,\log2X]$ on $\mathcal R$ forces $j_i\in[-1,\log X\log 2X+1]$, so there are at most $J:=(2\log^2X)^k$ of them. On such a $Q_j$ every $\ell_i\ge\nu\log X-2k\lambda$, so all primes in the support of $w_j$ exceed $X^\nu/2>W$.
+
+\emph{(b) The Type II form.} For such $j$ define, for integers $m,n'\ge1$ (sums over tuples of primes),
+\begin{gather*}
+\alpha_j(m):=\sum_{\substack{(p_i)_{i\notin S}\\ \prod p_i=m}}\ \prod_{i\notin S}\varphi(\ell_i/\lambda-j_i)\,1_{p_i\equiv1(4)},\\
+\beta_j(n'):=\varphi\Big(\frac{\log n'}{\lambda}-j_{i_0}\Big)\sum_{\substack{(p_i)_{i\in S}\\ \prod p_i=n'}}\ \prod_{i\in S\setminus\{i_0\}}\varphi(\ell_i/\lambda-j_i)\,1_{p_i\equiv1(4)}\cdot1_{p_{i_0}\equiv1(4)}.
+\end{gather*}
+Grouping $k$-tuples by $m=\prod_{i\notin S}p_i$ and $n'=\prod_{i\in S}p_i$ (so $y_{i_0}=\log n'$), and inserting the factors $1_{p_i\equiv1(4)}$, which is free because $c_{p_1\cdots p_k}=0$ when some $p_i\equiv3\pmod4$ (E1) and no $p_i$ is $2$: \[\sum_{\text{all }k\text{-tuples }p}w_j(p)c_{p_1\cdots p_k}=\sum_{m,n'}\alpha_j(m)\beta_j(n')c_{mn'}.\tag{L2}\] Properties: $0\le\alpha_j,\beta_j\le k!$; both are supported on integers all of whose prime factors exceed $W$. On the support of $\beta_j$, $\log n'\in[\lambda(j_{i_0}-1),\lambda(j_{i_0}+1)]$; on that of $\alpha_j$, $\log m$ lies in an interval of length $2k\lambda$. As $e^{2k\lambda}<2$, there are $M_j,N_j$ with the supports inside $(M_j,2M_j]$ and $(N_j,2N_j]$. Since $Q_j$ meets $\mathcal R$, it contains a point with $\theta\log X\le y_{i_0}\le T\log X$ and one with $\log X<\sum\ell_i\le\log2X$, so $X^\theta e^{-2\lambda}\le n'\le X^Te^{2\lambda}$ on the support of $\beta_j$ and $mn'\asymp X$ on the support of $\alpha_j\beta_j$. Hence \[M_jN_j\asymp X,\qquad X^{1/4+\eta}\ll N_j\ll X^{1/3-\eta},\] with absolute implied constants: these are the ranges of (M2). Let $\beta_j^\flat:=\mu^2\beta_j$ (restriction to square-free $n'$).
+
+\begin{named}{Lemma 4}
+$\beta_j$ is of Merikoski's form (4.2), and $\beta_j^\flat$ is bounded, supported on square-free $n'$ with $(n',P(W))=1$, and satisfies the Siegel-Walfisz property (4.1), uniformly in $j$.
+\end{named}
+\begin{proof}[Proof of Lemma 4]
+Put $N:=e^{\lambda j_{i_0}}$ and $\psi(t):=\varphi(\log t/\lambda)$; then $\varphi(\log n'/\lambda-j_{i_0})=\psi(n'/N)=\psi_N(n')$, and $\psi$ is smooth, $\ge0$, supported in $[e^{-\lambda},e^\lambda]\subseteq[1-2\lambda,1+2\lambda]$, with $|\psi^{(r)}|\ll_r\lambda^{-r}$: a smooth weight as in [M, \S3.1] with $\delta=2\lambda$, $\delta^{-1}=\tfrac12\log X$ (a constant factor in the normalization $\int\psi(1/t)dt/t=\delta$ is irrelevant, since (4.1) is linear in $\beta$). Writing $p=p_{i_0}$ and \[\gamma_j(k'):=\sum_{\substack{(p_i)_{i\in S\setminus\{i_0\}}\\ \prod p_i=k'}}\ \prod_{i\in S\setminus\{i_0\}}\varphi(\ell_i/\lambda-j_i)1_{p_i\equiv1(4)}\quad(\gamma_j(1):=1\text{ if }S=\{i_0\}),\] then $\beta_j(n')=\psi_N(n')\sum_{n'=pk',\ p\equiv1(4)}\gamma_j(k')$. Here $0\le\gamma_j\le k!$ (divisor-bounded), $\gamma_j$ is supported on $(k',P(W))=1$ and on $k'$ in a dyadic interval $(K,2K]$ (ratio $e^{2k\lambda}<2$), and $p=n'/k'\asymp N/K=:P\ge X^\nu/4\gg W$ with $PK\asymp N$. This is exactly (4.2), so $\beta_j$ satisfies (4.1) by (M3). Next, $\beta_j-\beta_j^\flat$ is supported on $n'\le 2N_j$ divisible by $q^2$ for a prime $q\ge X^\nu/4$, and is bounded by $k!$. For any such coefficient both the left side of (4.1) and its main term are bounded by $\ll\sum_{n'\le4N_j,\,q^2\mid n',\,q\ge W}r_2(n')\ll\sum_{q\ge W}\sum_{m\le4N_j/q^2}\tau(q^2m)\ll N_j\log N_j/W\ll_C N_j\log^{-C}N_j$, because the weights in (4.1) are bounded and $W$ exceeds every power of $\log X$. So $\beta_j^\flat$ satisfies (4.1) too. The bounds depend only on $k$ and $\varphi$, so they are uniform in $j$.
+\end{proof}
+
+\emph{(c) Interior indices: $Q_j\subseteq\mathcal R$.} Then every tuple with $w_j(p)\ne0$ has $\ell(p)\in\mathcal R$, so $\Sigma_j(c)$ is the full sum on the left of (L2). Every point of $Q_j=Q_j^S\times Q_j^{S^c}\subseteq\mathcal R$ has strictly increasing coordinates, so every tuple in the support of $\beta_j$ consists of distinct primes and $\beta_j=\beta_j^\flat$. By (L2), Lemma 4 and (M2) with $C=4k+2$: \[\Sigma_j(a)-\Sigma_j(b)=\sum_{m\sim M_j,\ n'\sim N_j}\alpha_j(m)\beta_j^\flat(n')(a_{mn'}-b_{mn'})\ll X\log^{-4k-2}X.\]
+
+\emph{(d) Boundary indices: $Q_j\cap\mathcal R\ne\emptyset$, $Q_j\not\subseteq\mathcal R$.} Tuples with $\ell(p)\in\mathcal R$ consist of distinct primes, so their $n'$ is square-free. As $c\ge0$, $w_j\ge0$ and by (L2) restricted to tuples with square-free $n'$, \[0\le\Sigma_j(c)\le\sum_{m,n'}\alpha_j(m)\beta_j^\flat(n')c_{mn'}\qquad(c\in\{a,b\}).\] By Lemma 4 and (M2), the right side for $c=a$ equals the right side for $c=b$ up to $O(X\log^{-4k-2}X)$, and the right side for $c=b$ is at most $B_j:=\sum_{p:\,\ell(p)\in Q_j}b_{p_1\cdots p_k}$. Hence $|\Sigma_j(a)-\Sigma_j(b)|\le 2B_j+O(X\log^{-4k-2}X)$. $Q_j$ is connected and meets both $\mathcal R$ and its complement, so it contains a point $\zeta$ of $\partial\mathcal R$, which lies on a bounding hyperplane $\{L_r(\ell)=t_r\}$. Every $\ell\in Q_j$ has $\|\ell-\zeta\|_\infty\le2k\lambda$, so $|L_r(\ell)-t_r|\le2k\lambda\|L_r\|_1$. Every tuple counted in $B_j$ also has $p_i\ge X^\nu/2$ and $\prod p_i\le 2Xe^{2k^2\lambda}\le4X$, and $b_{\prod p_i}\le4\tau(\prod p_i)\le2^{k+2}$ by (E2). Each tuple lies in at most $3^k$ sets $Q_j$. By Lemma 2 (with $w=2k\lambda\|L_r\|_1\ge(\log X)^{-2}$), summed over the boundedly many hyperplanes, \[\sum_{j\ \rm boundary}B_j\le3^k2^{k+2}\sum_r\#\{p:\ |L_r(\ell(p))-t_r|\le2k\lambda\|L_r\|_1,\ \dots\}\ll\lambda\frac{X}{\log X}+X^{1-\nu/2}\ll\frac{X}{\log^2X}.\]
+
+\emph{(e) Total.} $|\Sigma(a;E)-\Sigma(b;E)|\le J\cdot O(X\log^{-4k-2}X)+O(X/\log^2X)\ll X/\log^2X$, since $J\le(2\log^2X)^k$.
+\end{proof}
+
+\emph{Comparison with Merikoski's text.} This is the argument Merikoski sketches in the proof of Proposition 25 (a finer-than-dyadic decomposition, removal of cross-conditions, a square-free reduction, and the form (4.2)) and invokes in [M, \S7.1] with the words ``By Proposition 12 (after removal of cross-conditions) we get an asymptotic formula whenever a combination of the variables lies in $I^{(j)}$''. Two simplifications: the smooth partition is taken directly in the variables $(\log p_i)_{i\ne i_0}$ and $\log n'$, so that $\beta_j$ is already of the form (4.2) and no second smoothing is needed; and the boundary pieces are bounded from above by full Proposition 12 sums, so no sieve upper bound for $a_n$ is needed.
+
+\begin{proof}[Proof of Proposition B1]
+By (L1), Lemma C (each $E$ has its $S$) and Lemma 3, summed over the finitely many cells.
+\end{proof}
+
+\subsection{The invisible numbers on the \texorpdfstring{$b$}{b}-side}
+\begin{named}{Lemma N (prime tuples in a polyhedron)}
+Let $2\le k\le12$ and let $E\subseteq\Delta_k$ be a polyhedron each of whose bounding hyperplanes $\{L(x)=\tau\}$ has $L$ not proportional to $\sum_ix_i$, or $L=c\sum_ix_i$ with $\tau\ne c$. Let $N(E)$ be the number of $k$-tuples of primes $p_1<\dots<p_k$, all $\equiv1\pmod4$, with $X<p_1\cdots p_k\le2X$ and $v(p_1\cdots p_k)\in E$. Then \[N(E)=2^{-k}\frac{X}{\log X}\big(I(E)+o(1)\big),\qquad I(E):=\int_{E^{(1)}}\frac{dx_1\cdots dx_{k-1}}{x_1\cdots x_{k-1}(1-x_1-\dots-x_{k-1})},\] where $E^{(1)}:=\{x'\in\mathbb R^{k-1}:\ (x',1-\sum x')\in E\}$. That is, $I(E)=\mu(E\cap\{|x|=1\})$.
+\end{named}
+\begin{proof}
+Write $p'=(p_1,\dots,p_{k-1})$, $Q=\prod p'$, $x'=v(p')$ (the $\log p_i/\log X$). For fixed $p'$, the conditions on $p_k$ are: $p_k\equiv1\pmod4$, $p_k\in(X/Q,2X/Q]$, i.e. $\log p_k/\log X\in J_0(x'):=(1-\sum x',\,1-\sum x'+\log2/\log X]$, and $\log p_k/\log X\in J(x'):=\{t:(x',t)\in E\}$, an interval since $E$ is convex. Call $p'$ of type (A) if $J_0(x')\subseteq J(x')$, of type (B) if $J_0\cap J=\emptyset$ and no endpoint of $J(x')$ lies in $\overline{J_0(x')}$, and of type (C) otherwise (some endpoint of $J(x')$ lies in $\overline{J_0(x')}$).
+
+\emph{Type (C) is rare.} A finite endpoint $t^*$ of $J(x')$ comes from a constraint $L(x)\lessgtr\tau$ of $E$ with coefficient $c_k\ne0$ of $x_k$, and $L(x',t^*)=\tau$. If $|t^*-(1-\sum x')|\le\log2/\log X$, then the affine function $\widetilde L(x'):=L(x',1-\sum x')$ satisfies $|\widetilde L(x')-\tau|\le|c_k|\log2/\log X$. If $L=c\sum x_i$ then $\widetilde L\equiv c\ne\tau$, impossible for large $X$. Otherwise $\widetilde L$ is non-constant, with some coefficient $\tilde c_i\ne0$ ($i<k$). Fixing the other primes, by (E4) the sum of $1/p_i$ over $p_i\ge X^\nu$ with $\log p_i/\log X$ in an interval of length $2|c_k|\log 2/(|\tilde c_i|\log X)$ is $\ll1/(\nu\log X)$; and $\sum_{p\ge X^\nu,p\le 2X}1/p\ll1$. So $\sum_{p'\text{ of type (C)}}1/Q\ll1/\log X$. For each $p'$ the number of $p_k$ is $\ll X/(Q\nu\log X)$ by (E5) (if there is one, $X/Q\ge X^\nu/2$), so type (C) contributes $\ll X/\log^2X$ to $N(E)$.
+
+\emph{Type (A).} By (E3), with $Y=X/Q\ge X^{\nu}/2$ and $\log Y=(1-\sum x')\log X$, the number of $p_k$ is $\tfrac12({\rm li}(2Y)-{\rm li}(Y))+O(Ye^{-c\sqrt{\log Y}})=\frac{X}{2\log X}\cdot\frac{1}{Q(1-\sum x')}+O\big(\frac{X}{Q\log^2X}\big)$. Since $\sum_{p'}1/Q\ll1$, the errors total $O(X/\log^2X)$. Type (B) contributes nothing.
+
+\emph{Replacing type (A) by $E^{(1)}$.} If $x'\in E^{(1)}$, i.e. $1-\sum x'\in J(x')$, but $p'$ is not of type (A), then an endpoint of $J(x')$ lies in $\overline{J_0}$: type (C). If $p'$ is of type (A) but $x'\notin E^{(1)}$, then $J_0(x')\subseteq J(x')$ while $1-\sum x'\notin J(x')$; as $1-\sum x'$ is the left endpoint of $J_0(x')$, it is an endpoint of $J(x')$, so $J(x')$ has an endpoint in $\overline{J_0(x')}$. The rarity bound proved above uses only this property, so these $p'$ also contribute $\ll X/\log^2X$. So \[N(E)=\frac{X}{2\log X}\sum_{p'}\frac{1_{E^{(1)}}(x')}{Q\,(1-\sum x')}+O\Big(\frac{X}{\log^2X}\Big),\] the sum over $(k-1)$-tuples of primes $\equiv1\pmod4$ (increasing order is part of $E^{(1)}$).
+
+\emph{The limit.} Let $h(x'):=1_{E^{(1)}}(x')/(1-\sum x')$. It is bounded ($1-\sum x'=x_k\ge\nu$ on $E^{(1)}$) and Riemann integrable on $[\nu,1]^{k-1}$ (its discontinuities lie on finitely many hyperplanes). For a box $B=\prod_i(u_i,u_i']\subseteq[\nu,1]^{k-1}$, (E4) gives $\sum_{p'\equiv1(4),\,x'\in B}1/Q=\prod_i(\tfrac12\log(u_i'/u_i)+O(1/(\nu\log X)))\to2^{-(k-1)}\int_B dx'/(x_1\cdots x_{k-1})$. Approximating $h$ from above and below by step functions on a fine grid of boxes, whose integrals differ by less than any given $\epsilon$, gives $\sum_{p'}h(x')/Q\to2^{-(k-1)}\int h(x')\,dx'/(x_1\cdots x_{k-1})=2^{-(k-1)}I(E)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition B2]
+By Lemma C, $\sum_{n\in\mathcal N}b_nF(n)=\sum_k\sum_{(E',c_{E'})}c_{E'}\sum_{n:\,v(n)\in E'}b_n$. For square-free $n=p_1\cdots p_k$ with all $p_i$ odd, (E1) and (E2) give $b_n=2^{k+1}1[\text{all }p_i\equiv1(4)]$, so the inner sum is $2^{k+1}N(E')$. Each $E'$ satisfies the hypothesis of Lemma N (Lemma C: the only bounding hyperplane proportional to $\sum x_i$ is $\{\sum x_i=\gamma\}$, and $\gamma\ne1$). So \[\sum_{n\in\mathcal N}b_nF(n)=\frac{2X}{\log X}\Big(\sum c_{E'}I(E')+o(1)\Big)=\frac{2X}{\log X}\Big(\int_{H_{\rm over}(P_\eta)}(1\star g)\,d\mu+o(1)\Big),\] using $\sum c_{E'}1_{E'}=1_{H_{\rm over}}(1\star g)$ on $\{|x|=1\}\cap\Delta_k$ (Lemma C; vectors with equal coordinates have $\mu$-measure $0$). With $\sum_{X<p\le2X}b_p=(2+o(1))X/\log X$ (E3) this is Proposition B2.
+\end{proof}
+
+This completes the proof of Theorem B.
+\section{The score sheet \texorpdfstring{$g^{**}$}{g**} and Lemma G (the limit point \texorpdfstring{$P_0$}{P0})}\label{sec:gss}
+\subsection{Definition}
+For $\eta\ge0$ (with $\theta,T,\nu$ as in \S{}2.2; at $\eta=0$ they are $\tfrac14,\tfrac13,\tfrac1{12}$) let $\mathsf L_\eta:=[\nu,\theta)$ and $\mathsf M_\eta:=(T,\tfrac12)$. Write $(\mathsf L,\mathsf M)$ for ``one part in $\mathsf L_\eta$ and one in $\mathsf M_\eta$'', and so on. For a vector $y$ with all parts $\ge\nu$ and $s=|y|$, define $g^{**}_\eta(\emptyset)=1$ and
+\begin{center}\small\begin{tabular}{|l|l|c|}\hline
+\textbf{$y$} & \textbf{condition} & \textbf{$g^{**}_\eta(y)$} \\ \hline
+$(c)$ & $c\in\mathsf L_\eta\cup\mathsf M_\eta$ & $-1$ \\ \hline
+$(\mathsf L,\mathsf L)$ & $s<\tfrac12$ & $+1$ \\ \hline
+$(\mathsf L,\mathsf M)$ & $s<1-T$ & $+1$ \\ \hline
+$(\mathsf L,\mathsf L,\mathsf L)$ & $s<\tfrac12$ & $-1$ \\ \hline
+$(\mathsf L,\mathsf L,\mathsf L)$ & $\tfrac12<s<1-T$ & $-3$ \\ \hline
+$(\mathsf L,\mathsf L,\mathsf M)$ & $s<1-T$ & $-1$ \\ \hline
+$(\mathsf L,\mathsf L,\mathsf L,\mathsf L)$ & $s<1-T$ & $+1$ \\ \hline
+$(\mathsf L,\mathsf L,\mathsf L,\mathsf L,\mathsf L)$ & $s<1-T$ & $+5$ \\ \hline
+anything else &  & $0$ \\ \hline
+\end{tabular}\end{center}
+$g^{**}:=g^{**}_0$; at $\eta=0$ the classes are $\mathsf L=[\tfrac1{12},\tfrac14)$, $\mathsf M=(\tfrac13,\tfrac12)$ and $1-T=\tfrac23$. (The weight $+5$ is forced by case 5, $a=5$, of the proof of Lemma G in Appendix~\ref{app:G}.)
+
+Let $\Theta:=\{\tfrac1{12},\tfrac14,\tfrac13,\tfrac12,\tfrac23,\tfrac34\}$. A vector $x\in H_{\rm over}(P_0)$ is \textbf{generic} if no proper subsum lies in $\Theta$. Recall $R_5$ from the introduction.
+\begin{named}{Lemma G}
+Let $x\in H_{\rm over}(P_0)$ be generic. Then $(1\star g^{**})(x)=-24$ if $x$ has exactly five parts, all $<\tfrac14$ (then $x\in R_5$), and $(1\star g^{**})(x)=0$ otherwise.
+\end{named}
+Lemma G is proved in Appendix~\ref{app:G}, together with the six-part lemma (Lemma 5) that it uses.
+\section{Merikoski's actual margin: the patched sieve \texorpdfstring{$g_\eta$}{g\_eta} and Lemma P}\label{sec:patch}
+Fix $0<\eta\le10^{-4}$, $K:=4523$, and define, for vectors $y$ with all parts $\ge\nu$, \[g_\eta(y):=g^{**}_\eta(y)-K\cdot1\big[\dim y\ge1,\ |y|\le\gamma,\ {\rm dist}(|y|,\Theta)<3\eta\big].\] A subvector with the bracket true is \textbf{patched}. A vector $x$ is \textbf{near-degenerate} if some proper subvector of $x$ is patched.
+\begin{named}{Lemma P}
+Let $x$ have $\dim x\ge2$, all parts $\ge\nu$, $1\le|x|\le1+\eta$, and no proper subsum in $[\theta,T]$.
+\begin{itemize}
+\item (a) If $x$ is not near-degenerate, then $x':=x/|x|$ is a generic point of $H_{\rm over}(P_0)$ and $(1\star g_\eta)(x)=(1\star g^{**})(x')\in\{0,-24\}$.
+\item (b) If $x$ is near-degenerate, then $(1\star g_\eta)(x)\le4522-K<0$.
+\end{itemize}
+In particular $g_\eta$ satisfies (G1)-(G3) and (H) of Theorem B with $\varepsilon_0=\eta$.
+\end{named}
+\begin{proof}
+Every subsum $s$ of a proper subvector with $s\le\gamma$ satisfies ${\rm dist}(s,\Theta)\ge3\eta$ in case (a), and $s\notin[\theta,T]$. Since $(\tfrac14-3\eta,\tfrac14+3\eta)\cup[\theta,T]\cup(\tfrac13-3\eta,\tfrac13+3\eta)=(\tfrac14-3\eta,\tfrac13+3\eta)$, \[s\le\gamma\ \Longrightarrow\ s\notin(\tfrac14-3\eta,\tfrac13+3\eta).\tag{P.1}\]
+
+(a) Let $1\le|x|\le1+\eta$ and let $s$ be a proper subsum.
+\begin{itemize}
+\item \emph{Case $s\le\gamma$.} For $\tau\in\Theta$: if $s\le\tau-3\eta$ then $s/|x|\le s<\tau$; if $s\ge\tau+3\eta$ then $s/|x|\ge(\tau+3\eta)/(1+\eta)>\tau$ (as $\tau<1$). So $s/|x|<\tau\iff s<\tau$, and $s/|x|\ne\tau$. By (P.1), $s/|x|\notin[\tfrac14,\tfrac13]$.
+\item \emph{Case $s>\gamma$.} The complement $s^c=|x|-s$ is a proper subsum with $s^c<|x|-\gamma\le\tfrac14+2\eta$, so $s^c\le\gamma$, and by (P.1) $s^c\le\tfrac14-3\eta$. Hence $s/|x|=1-s^c/|x|>\tfrac34$, so $s/|x|\notin\Theta\cup[\tfrac14,\tfrac13]$. Also $s>\gamma>1-T>\tfrac12$.
+\item \emph{Parts.} A part $c\le\gamma$ has $c\ge\nu=\tfrac1{12}-2\eta$ and ${\rm dist}(c,\tfrac1{12})\ge3\eta$, so $c\ge\tfrac1{12}+3\eta$ and $c/|x|>\tfrac1{12}$. A part $c>\gamma$ has $c/|x|>\tfrac34$.
+\end{itemize}
+So $x'$ has sum $1$, dimension $\ge2$, parts $>\tfrac1{12}$, no proper subsum in $[\tfrac14,\tfrac13]$ and none in $\Theta$: it is a generic point of $H_{\rm over}(P_0)$. Next, $g^{**}_\eta(y)=g^{**}(y/|x|)$ for every $y\subseteq x$:
+\begin{itemize}
+\item $y=\emptyset$: both $1$. $y=x$: $|x|\ge1>1-T$ and $|x'|=1>\tfrac23$, so no row applies; both $0$.
+\item Classes of a part $c\le\gamma$: $c\in\mathsf L_\eta\iff c<\theta\iff c\le\tfrac14-3\eta$ (by (P.1)) $\iff c/|x|<\tfrac14\iff c/|x|\in\mathsf L_0$; and $c>T\iff c\ge\tfrac13+3\eta\iff c/|x|>\tfrac13$, while $c<\tfrac12\iff c/|x|<\tfrac12$; so $c\in\mathsf M_\eta\iff c/|x|\in\mathsf M_0$. A part $c>\gamma$ is in neither class at either level ($c>\tfrac12$, $c/|x|>\tfrac34$).
+\item Sum conditions for a proper $y$ with $s=|y|\le\gamma$: $s<\tfrac12\iff s/|x|<\tfrac12$ and $\tfrac12<s\iff\tfrac12<s/|x|$ ($\tfrac12\in\Theta$); $s<1-T=\tfrac23+\eta\iff s\le\tfrac23-3\eta\iff s/|x|<\tfrac23$ (as $s\notin(\tfrac23-3\eta,\tfrac23+3\eta)$). For $s>\gamma$: $s>1-T$ and $s/|x|>\tfrac23$, so no row of dimension $\ge2$ applies at either level (each such row requires $s<\tfrac12$ or $s<1-T$).
+\end{itemize}
+As no subvector of $x$ is patched ($\emptyset$ has dimension $0$, $|x|>\gamma$, and no proper one by assumption), $(1\star g_\eta)(x)=\sum_{y\subseteq x}g^{**}_\eta(y)=(1\star g^{**})(x')$, which is $0$ or $-24$ by Lemma G.
+
+(b) Since $13\nu=\tfrac{13}{12}-26\eta>1+\eta\ge|x|$, $x$ has at most $12$ parts. The positive entries of the table are $g(\emptyset)=1$, pairs ($+1$), quadruples ($+1$) and quintuples ($+5$), so the positive part of $\sum_{y\subseteq x}g^{**}_\eta(y)$ is at most $1+\binom{12}2+\binom{12}4+5\binom{12}5=1+66+495+3960=4522$. At least one proper subvector is patched, contributing $-K$. So $(1\star g_\eta)(x)\le4522-4523<0$.
+
+\emph{Hypotheses of Theorem B.} (G1): $g_\eta(\emptyset)=1$. (G2): $g^{**}_\eta$ vanishes for $|y|\ge1-T$, the patch only acts on $|y|\le\gamma$, and $|g_\eta|\le K+5$. (G3): the conditions are linear inequalities in the parts and in $|y|$; the patch set is a disjoint union of the slabs $\{|\,|y|-\tau|<3\eta,\ |y|\le\gamma\}$, $\tau\in\Theta$ (disjoint since the gaps of $\Theta$ exceed $6\eta$). (H) with $\varepsilon_0=\eta$: by (a) and (b).
+\end{proof}
+
+\section{The value of the sieve: Theorem M}\label{sec:valueM}
+\begin{named}{Theorem M}
+For $0<\eta\le10^{-4}$, \[c(\eta):=1+\int_{H_{\rm over}(P_\eta)}(1\star g_\eta)\,d\mu\ \ge\ 1-24I_5-A\eta,\qquad A:=672\hat M+K\hat P\le8.17\cdot10^6,\] with $\hat M=1248.26$ and $\hat P=1620.66$ below. With $1-24I_5\ge0.963602464048102$: $c(10^{-9})\ge0.955433$, $c(10^{-10})\ge0.962785$, $c(10^{-11})\ge0.963520$.
+\end{named}
+\begin{proof}
+Let $x\in H_{\rm over}(P_\eta)$ (so $|x|=1$). If $x$ is not near-degenerate, Lemma P(a) with $|x|=1$ gives $(1\star g_\eta)(x)=(1\star g^{**})(x)$, which is $-24$ on $R_5$ and $0$ elsewhere (Lemma G). If $x$ is near-degenerate, the negative entries of $g^{**}_\eta$ are the singles ($\ge-12$ in total) and the triples ($-1$ or $-3$; at most $\binom{12}3=220$ triples), so $(1\star g_\eta)(x)\ge-672-K\cdot\#\{\text{patched proper subvectors}\}$. Hence \[c(\eta)\ge1-24\mu(R_5)-672\,\mathsf M_\eta-K\,\mathsf P_\eta,\qquad \mu(R_5)=I_5,\] where $\mathsf M_\eta$ is the $\mu$-mass of the near-degenerate vectors and \[\mathsf P_\eta:=\int\#\{\text{patched proper subvectors}\}\,d\mu,\] both over vectors with $|x|=1$ and parts $\ge\nu$.
+
+\emph{The pair-mass identity.} For $j\ge1$ and $s>0$ let $F_j(s):=\int_{y\in[\nu,\infty)^j,\ \sum y_i=s}\prod_i dy_i/y_i$ ($F_1(s)=1/s$ for $s\ge\nu$) and $G(s):=\sum_{j\ge1}F_j(s)/j!$. For a measurable $\mathcal W\subseteq\mathbb R$, \[\int\#\{S:\ \emptyset\ne S\subsetneq[\dim x],\ |x_S|\in\mathcal W\}\,d\mu(x)=\int_{\mathcal W}G(s)G(1-s)\,ds .\] Indeed $\mu$ on dimension $k$ is $1/k!$ times the symmetric measure $\prod dx_i/x_i$ on $\{x\in[\nu,\infty)^k:\sum x_i=1\}$; by symmetry the $\binom kj$ sets $S$ of size $j$ contribute equally, and Fubini over $s=|x_S|$ gives $\sum_k\frac1{k!}\sum_{j=1}^{k-1}\binom kj\int_{\mathcal W}F_j(s)F_{k-j}(1-s)ds=\sum_{j,l\ge1}\frac1{j!\,l!}\int_{\mathcal W}F_jF_l$.
+
+\emph{$G$ and the Buchstab function.} Scaling $y=\nu t$ gives $F_j(s)=\nu^{-1}F^{(1)}_j(s/\nu)$, with $F_j^{(1)}$ the same integral over $t_i\ge1$. Put $\Omega(u):=\sum_{j\ge1}F^{(1)}_j(u)/j!$. By symmetry, $uF_j^{(1)}(u)=\sum_i\int t_i\prod dt/t=j\int_1^\infty F^{(1)}_{j-1}(u-t)\,dt$ for $j\ge2$, so $u\Omega(u)=1+\int_1^{u-1}\Omega(v)\,dv$ for $u\ge1$. Hence $u\Omega(u)=1$ on $[1,2]$ and $(u\Omega(u))'=\Omega(u-1)$ for $u>2$: $\Omega$ is Buchstab's function $\omega$, and $G(s)=\omega(s/\nu)/\nu$ (zero for $s<\nu$). \emph{Bounds.} $\omega(u)=1/u\le1$ on $[1,2]$. On $[2,3]$, $\omega(u)=(1+\log(u-1))/u$, whose maximum is at $t\log t=1$ ($t=u-1=1.76322\ldots$), with value $1/t=0.5671433\ldots$. For $u\ge3$, $\omega(u)\le0.5644$ on $[3,4)$ and $\le0.5617$ on $[4,\infty)$, as quoted in [M] from Heath-Brown and Jia \cite[Lemma 5]{HBJ}; a numerical solution of the delay equation gives $0.56438$ and $0.56152$. So with $w_0:=0.5672$: $G(s)\le1/\nu$ for $s<2\nu$ and $G(s)\le w_0/\nu$ for $s\ge2\nu$.
+
+\emph{Windows.} If $|x|=1$ and $x$ is near-degenerate, some proper subsum lies within $3\eta$ of $\tfrac1{12}$, $\tfrac14$, $\tfrac13$ or $\tfrac12$ (for $\tfrac23$ and $\tfrac34$ take the complement). Subsums are $\ge\nu$, so the window at $\tfrac1{12}$ is $[\nu,\tfrac1{12}+3\eta)$, of width $5\eta$, inside $[\nu,2\nu)$, with $1-s\ge2\nu$; the other three have width $6\eta$ and both $s,1-s\ge2\nu$. So $\mathsf M_\eta\le(5w_0+18w_0^2)\eta/\nu^2$. For $\mathsf P_\eta$ the patched sums are $s\le\gamma$ with ${\rm dist}(s,\Theta)<3\eta$: widths $5\eta$ at $\tfrac1{12}$, $6\eta$ at $\tfrac14,\tfrac13,\tfrac12,\tfrac23$, and $2\eta$ at $\tfrac34$ (as $s\le\tfrac34-\eta$); so $\mathsf P_\eta\le(5w_0+26w_0^2)\eta/\nu^2$. For $\eta\le10^{-4}$, $1/\nu^2\le144.6937$, so $\mathsf M_\eta\le1248.26\,\eta$ and $\mathsf P_\eta\le1620.66\,\eta$, and $A\le672\cdot1248.26+4523\cdot1620.66\le8.1691\cdot10^6$ (exact rational arithmetic; Section~\ref{sec:numerics}).
+\end{proof}
+
+\section{Proof of Theorem 1}\label{sec:proof1}
+Let $\varepsilon>0$ and choose $\eta:=\min(\eta_1,\varepsilon/(2\cdot8.17\cdot10^6))$. By Lemma P, $g=g_\eta$ satisfies the hypotheses of Theorem B. Theorem B and Theorem M give, as $X\to\infty$, \[\sum_{X<p\le2X}a_p\ge(c(\eta)-o(1))\sum_{X<p\le2X}b_p\ge(1-24I_5-\tfrac\varepsilon2-o(1))\sum_{X<p\le2X}b_p,\] and for $X\ge X_0(\varepsilon)$ the $o(1)$ is at most $\varepsilon/2$. The explicit form is the same argument at the given $\eta$. Numerically, $1-24I_5\in[0.963602464048102,0.963602464217826]$ by the rigorous computation described in Section~\ref{sec:numerics}. $\blacksquare$
+\subsection{Remarks}
+\begin{itemize}
+\item \textbf{Weighted count.} Merikoski's Theorem 1 is $\sum_{p\le X,\,p=a^2+(b^2+1)^2}1\asymp X^{3/4}/\log X$. Theorem~\ref{thm:main} improves the constant in Merikoski's weighted Theorem 24 (weight $2b$), which is the statement the sieve of [M] proves. Since $2b$ is not constant, it does not directly give a constant for the unweighted count. Restricting $b$ to a dyadic range would need the Type I and Type II estimates of [M] for the restricted sequence; this is not done here.
+\item \textbf{Where Merikoski's paper is used as a black box.} Propositions 12 and 25 and the claim (M3) are used exactly in the generality in which they are stated in [M] and applied in [M, \S7]. The claim (M3) is stated in [M] with a sketch (``standard arguments''); the coefficients $\beta_j$ of Lemma 4 are literally of the form (4.2), so Theorem~\ref{thm:main} relies on it no more than Merikoski's own proof of Proposition 25 and constant $0.6$ do. The uniformity of the implied constant in Proposition 12 (Section~\ref{sec:inputs}) is also taken from [M] as it is used there, not as it is stated.
+\item \textbf{The Ford--Maynard model.} Ford and Maynard's Theorem 7.3(a) also gives $C^-(P_\eta)\ge c(\eta)$. At $P_\eta$ one has $\gamma=1-\theta$, so their set $\mathcal G_2(P_\eta)$ is empty \cite[\S7]{FM}. For $x\in\mathcal H(P_\eta)$ every subvector $y$ of $x$ lies in their set $\mathcal Z(P_\eta)$ and has parts $\ge\nu$, so it lies in $\mathcal G_1(P_\eta)$ if $|y|\le\gamma$, while $g_\eta(y)=0$ if $|y|>\gamma$. Hence restricting $g_\eta$ to $\mathcal G_1(P_\eta)$ does not change $1\star g_\eta$ on $\mathcal H(P_\eta)$, and the restriction is in their class $\mathscr G_1$ ($g_\eta$ is a finite combination of indicators of polyhedra, and $\mathcal G_1(P_\eta)$ is a finite union of convex polytopes \cite[Lemma 7.6]{FM}). Moreover $\mathcal H(P_\eta)\subseteq H_{\rm over}(P_\eta)$, and $1\star g_\eta\le0$ there by Lemma P with $|x|=1$. So their bound is $1+\int_{\mathcal H(P_\eta)}(1\star g_\eta)\,d\mu\ge1+\int_{H_{\rm over}(P_\eta)}(1\star g_\eta)\,d\mu=c(\eta)$. (One step of this needs a separate check. For integers with a repeated prime factor, the divisor sum of the sieve can be positive on a few shapes. In lattice tests of $g^{**}$ at $P_0$ (Section~\ref{sec:numerics}), every such shape has a repeated part $y$ with $2y\le\tfrac34$, so the repeated prime $p$ has $p^2\le X^{3/4}$, and the Type I estimate, applied to the moduli $p^2$, makes these integers negligible. This step is argued, not written out.) Since information at $P_0$ implies information at $P_\eta$ \cite[Prop.~4.10]{FM}, Theorem~\ref{thm:ceiling} gives $c(\eta)\le C^-(P_\eta)\le C^-(P_0)\le1-24I_5$, and $c(\eta)\to1-24I_5$ as $\eta\to0$ (Theorem M). This is the identity $\lim_{\eta\to0}C^-(P_\eta)=C^-(P_0)=1-24I_5$ of the introduction; Theorem~\ref{thm:main} does not use it.
+\item \textbf{The constant $A$ is crude.} On lattices (Section~\ref{sec:numerics}) a patch weight $K=5$ already suffices in Lemma P; only the hand proof needs $K=4523$. A patch weight that grows with the number of parts would give a much smaller slope.
+\item \textbf{Why the integral is over $H_{\rm over}$.} Theorem B integrates over $H_{\rm over}$, which contains Type-II-invisible shapes of positive mass that are not in Ford and Maynard's set $\mathcal H(P_\eta)$ (for example two parts in $\mathsf L$ with sum $<\tfrac14$ together with one part above $\tfrac34$; these shapes have total mass about $0.19$). A sieve that is negative there would lose that mass; $g^{**}$ is exactly $0$ there (Lemma G).
+\end{itemize}
+
+\section{The ceiling: an impostor with \texorpdfstring{$1-24I_5$}{1-24 I5} of the primes}\label{sec:ceiling}
+
+\subsection{Ford and Maynard's setting}
+The definitions of \cite{FM} needed here are as follows, in their notation; here $x$ is large and $n$ runs over $(x/2,x]$. Let $(a_n)$ be non-negative, let $(b_n)$ be a comparison sequence satisfying the hypotheses (b.1) and (b.2) of \cite[\S4.2]{FM}, and put $w_n=a_n-b_n$. For $P=(\gamma,\theta,\nu)$ with $0<\gamma<1$, $0\le\theta<\tfrac12$, $0<\nu\le1-\theta$ and a large constant $B$, the estimates are
+\begin{align*}
+&\text{(I)}\qquad \sum_{m\le x^{\gamma}}\tau^B(m)\max_{\mathcal I}\Big|\sum_{\substack{x/2<mn\le x\\ n\in\mathcal I}}w_{mn}\Big|\le\frac{x}{\log^Bx}\quad(\mathcal I\text{ intervals}),\\
+&\text{(II)}\qquad \Big|\sum_{\substack{(x/2)^\theta<m\le x^{\theta+\nu}\\ x/2<mn\le x}}\xi_m\kappa_nw_{mn}\Big|\le\frac{x}{\log^Bx}\quad\text{for all }|\xi_m|\le\tau^B(m),\ |\kappa_n|\le\tau^B(n).
+\end{align*}
+$C^-(P)$ and $C^+(P)$ are the largest and smallest constants with $(C^-(P)+o(1))\sum_pb_p\le\sum_pa_p\le(C^+(P)+o(1))\sum_pb_p$ for all such pairs. Information at $P_0=(\tfrac34,\tfrac14,\tfrac1{12})$ implies information at $P_\eta=(\tfrac34-\eta,\tfrac14+\eta,\tfrac1{12}-2\eta)$ (a shorter Type I range and a Type II range inside $[\tfrac14,\tfrac13]$), so $C^-(P_\eta)\le C^-(P_0)$ \cite[Prop.~4.10]{FM}.
+
+$\mathcal R(P)$ is the set of vectors with components in $(0,1-\gamma)$, sum $1$ and no proper subsum in $[\theta,\theta+\nu]$ \cite[Def.~4.3]{FM}; $\mathcal C(\mathcal R)$ is the set of coagulations of its vectors (vectors obtained by adding up the components in the blocks of a partition) \cite[Def.~4.5]{FM}. For $\eta>0$ (here $\eta$ is Ford and Maynard's parameter, not Merikoski's margin), $\mathscr F_\eta$ \cite[Def.~6.2]{FM} is the set of symmetric functions $f$ on vectors that (a) are bounded and supported on vectors of $\mathcal C(\mathcal R)$ with all components $\ge\eta$; (b) on each $\mathbb R^k$ are finite sums of functions supported on convex polytopes and Lipschitz there; and (c) satisfy the integral form \cite[(6.2)]{FM} of the Type I estimate. The truncated Linnik function $\cyrL_c$ is defined in \cite[(5.1)]{FM}.
+
+Three results of \cite{FM} are used (from the arXiv version, which is cited throughout).
+\begin{itemize}
+\item \textbf{(FM-a)} \cite[Lemma 5.3]{FM}, case $k=0$: if $x_1,\dots,x_\ell<c$ and $x_i+x_j\ge c$ for all $i\ne j$, then $\cyrL_c(x_1,\dots,x_\ell)=(-1)^{\ell+1}(\ell-1)!$. So the values for $\ell=2,3,4,5$ are $-1,2,-6,24$.
+\item \textbf{(FM-b)} \cite[Theorem 6.4]{FM}: for $f$ with (a) and (b), property (c) is equivalent to the fragmentation relation \cite[(6.3)]{FM}:\footnote{Ford and Maynard write $f_{k,0}$, the restriction of $f$ to vectors with all components $<1-\gamma$, in place of $f$ on the right-hand side. The two agree here, because $\cyrL_{1-\gamma}(\mathbf u_j)=0$ when some component of $\mathbf u_j$ is $\ge1-\gamma$ \cite[(5.1)]{FM}.} for $\beta_1,\dots,\beta_s\in[\eta,1-\gamma)$ and $\alpha_1,\dots,\alpha_\ell\ge1-\gamma$ ($\ell\ge1$) with total sum $1$,
+\[
+f(\boldsymbol\beta,\boldsymbol\alpha)=\alpha_1\cdots\alpha_\ell\sum_{k_1,\dots,k_\ell\ge2}\int\limits_{\substack{\alpha_j=u_{j,1}+\dots+u_{j,k_j}\\ \eta\le u_{j,1}<\dots<u_{j,k_j}}}\frac{\cyrL_{1-\gamma}(\mathbf u_1)\cdots\cyrL_{1-\gamma}(\mathbf u_\ell)\,f(\boldsymbol\beta,\mathbf u_1,\dots,\mathbf u_\ell)}{\prod_{j,h}u_{j,h}}\,d\mathbf u_1\cdots d\mathbf u_\ell .
+\]
+So $f$ may be prescribed freely on vectors with all components $<1-\gamma$, and (6.3) then defines it elsewhere.
+\item \textbf{(FM-c)} \cite[Theorem 6.3(b)]{FM}: if $0<\eta<1-\gamma$, $f\in\mathscr F_\eta$ and $f\ge-1$ everywhere, then $C^-(P)\le1+f(1)$. The sequences in the proof have $b_n=1$ and $(a_n)$ bounded, and (6.2) gives (I). In the proof, $w_n=h(v(n))$ with $v(n)$ normalized by $\log n$, and $w_n\ne0$ only if $v(n)$ has no subsum in $[\theta,\theta+\nu+\varepsilon]$ (where $\varepsilon>0$ is a small parameter of their proof), so every divisor of $n$ is $<n^{\theta}$ or $>x^{\theta+\nu}$. If moreover $f$ is supported on coagulations of vectors none of whose subsums lies in $[\theta-\varepsilon_1,\theta)$, for some $\varepsilon_1>0$, then every divisor of such an $n$ is $<n^{\theta-\varepsilon_1}<(x/2)^{\theta}$ (for large $x$) or $>x^{\theta+\nu}$, and (II) holds trivially. This is how (FM-c) is used below.
+\end{itemize}
+
+\subsection{The impostor}
+Let $P=P_0$, so $1-\gamma=\theta=\tfrac14$ and $\theta+\nu=\tfrac13$. Then $R_5\subseteq\mathcal R(P_0)$: a point of $R_5$ has its single parts $<\tfrac14$, its pair sums in $(\tfrac13,\tfrac12)$, its triple sums $1-(\text{pair})\in(\tfrac12,\tfrac23)$ and its quadruple sums $>\tfrac34$. Every part of a point of $R_5$ exceeds $\tfrac13-\tfrac14=\tfrac1{12}$. Fix $\varepsilon_1\in(0,\tfrac1{100})$ and let $R_5(\varepsilon_1):=R_5\cap\{x_5<\tfrac14-\varepsilon_1\}$. Every subsum of a point of $R_5(\varepsilon_1)$ is a single part ($<\tfrac14-\varepsilon_1$) or a sum of at least two parts ($>\tfrac13$), so none lies in $[\tfrac14-\varepsilon_1,\tfrac14)$: this is the extra hypothesis of (FM-c).
+
+Define $f$ on vectors with all components $<\tfrac14$ by $f=-1$ on (the symmetrizations of) the points of $R_5(\varepsilon_1)$ and $f=0$ otherwise, and extend $f$ by (FM-b). In (6.3) only fragmentations $(\boldsymbol\beta,\mathbf u_1,\dots,\mathbf u_\ell)\in R_5(\varepsilon_1)$ contribute, so $f$ is supported on coagulations of points of $R_5(\varepsilon_1)$; these have all components $>\tfrac1{12}$. Take $\mathscr F_\eta$ with $\eta=\tfrac1{13}$ (Ford and Maynard's parameter, not the margin). Then (a) holds: $f$ is bounded (its values are computed below) and is supported on coagulations of points of $R_5(\varepsilon_1)\subseteq R_5\subseteq\mathcal R(P_0)$, whose components all exceed $\tfrac1{12}>\tfrac1{13}$. For (b): on vectors with all components $<\tfrac14$, $f$ is minus the indicator of a polytope. On the other vectors, for each block structure $(s;k_1,\dots,k_\ell)$ in (6.3), the value $f(\boldsymbol\beta,\boldsymbol\alpha)$ is a constant (a product of truncated Linnik values) times $\alpha_1\cdots\alpha_\ell$ times the integral of the smooth function $\prod_{j,h}u_{j,h}^{-1}$ (bounded, since $u_{j,h}>\tfrac1{12}$) over the slice at $(\boldsymbol\beta,\boldsymbol\alpha)$ of a fixed polytope (the ordered fragmentations that lie in $R_5(\varepsilon_1)$). The combinatorial type of the slice changes only on finitely many hyperplanes, and on each piece between them the value is a Lipschitz function. This gives (b) with finitely many convex polytopes, as for the impostor of \cite[Theorem 2.7(a)]{FM}; by (FM-b), $f\in\mathscr F_{1/13}$.
+
+All pieces of a point of $R_5$ are $<\tfrac14$ and all their pair sums are $>\tfrac13>\tfrac14$, so by (FM-a) a block of $\ell$ pieces has $\cyrL_{1/4}=(-1)^{\ell+1}(\ell-1)!$. The coagulations of a five-part vector have six types, by the block sizes. Write $\mathsf L$ for components $<\tfrac14$ (single pieces) and $\alpha$ for components $\ge\tfrac14$ (blocks of two or more pieces).
+\begin{itemize}
+\item $\{5\}$, the vector $(1)$: $f(1)=24\cdot(-1)\cdot\mu(R_5(\varepsilon_1))=-24\,\mu(R_5(\varepsilon_1))$, which lies in $[-24I_5,0]$. (The integral in (6.3) runs over ordered pieces, which is the normalization of $I_5$.)
+\item $\{4,1\}$, $(\beta,\alpha)$: $f=\alpha\cdot(-6)(-1)\int\cdots\ge0$.
+\item $\{3,2\}$, $(\alpha_1,\alpha_2)$: $f=\alpha_1\alpha_2\cdot(2)(-1)(-1)\iint\cdots\ge0$.
+\item $\{2,1,1,1\}$, $(\beta_1,\beta_2,\beta_3,\alpha)$: $f=\alpha\cdot(-1)(-1)\int\cdots\ge0$.
+\item $\{3,1,1\}$, $(\beta_1,\beta_2,\alpha)$ with $\alpha\in(\tfrac12,\tfrac23)$: $f=-2\alpha I_C$, where $I_C$ is the integral over $u_1<u_2<u_3$, $u_1+u_2+u_3=\alpha$, with $(\beta_1,\beta_2,u_1,u_2,u_3)\in R_5(\varepsilon_1)$, of $du_1\,du_2/(u_1u_2u_3)$. Drop all conditions except $u_3<\tfrac14$ and $u_1+u_2>\tfrac13$, put $u=u_3$ and integrate over $u_1\in(\alpha-2u,(\alpha-u)/2)$ in closed form:
+\[
+I_C\le\int_{\alpha/3}^{\min(1/4,\,\alpha-1/3)}\frac{\log\big(u/(\alpha-2u)\big)}{u(\alpha-u)}\,du .
+\]
+On this range $u\le\tfrac14$ and $\alpha-2u\ge\tfrac1{12}$ (if $\alpha\le\tfrac7{12}$ then $\alpha-2u\ge\tfrac23-\alpha$; otherwise $\alpha-2u\ge\alpha-\tfrac12$), so the logarithm is at most $\log3$; and $u(\alpha-u)\ge2\alpha^2/9$ for $\alpha/3\le u\le\alpha/2$. The length of the range is $(2\alpha-1)/3$ for $\alpha\le\tfrac7{12}$ and $\tfrac14-\tfrac\alpha3$ for $\alpha\ge\tfrac7{12}$; divided by $\alpha$, it is at most $\tfrac2{21}$ in both cases (the maximum is at $\alpha=\tfrac7{12}$). Hence
+\[
+2\alpha I_C\le 2\alpha\cdot\log3\cdot\frac{9}{2\alpha^2}\cdot\frac{2\alpha}{21}=\frac67\log3<0.942 .
+\]
+(A rigorous numerical upper Riemann sum for the same relaxed integral gives the sharper bound $2\alpha I_C\le0.404$; Section~\ref{sec:numerics}.)
+\item $\{2,2,1\}$, $(\beta,\alpha_1,\alpha_2)$ with $\alpha_i\in(\tfrac13,\tfrac12)$: $f=-\alpha_1\alpha_2I_E$ with $I_E$ a product of two one-dimensional integrals. Keeping only the conditions that both pieces of $\alpha_i$ are $<\tfrac14$, $\alpha_i\int_{\alpha_i-1/4}^{\alpha_i/2}\frac{du}{u(\alpha_i-u)}=\log\frac{1/4}{\alpha_i-1/4}$. Put $t_i:=4\alpha_i-1$. Then $t_i\in(\tfrac13,1)$ (as $\alpha_i>\tfrac13$) and $t_1+t_2=4(\alpha_1+\alpha_2)-2>1$ (as $\alpha_1+\alpha_2=1-\beta>\tfrac34$). By the arithmetic-geometric mean inequality,
+\[
+f\ge-\log\tfrac1{t_1}\log\tfrac1{t_2}\ge-\Big(\tfrac12\log\tfrac1{t_1t_2}\Big)^2\ge-\Big(\tfrac12\log\tfrac92\Big)^2>-0.566,
+\]
+since $t_1t_2\ge\tfrac13\cdot\tfrac23$ under these constraints.
+\end{itemize}
+On all other vectors $f=0$, and $f(1)\ge-24I_5\ge-0.037$ by the enclosure of Section~\ref{sec:numerics}. So $f\ge-1$ everywhere, and (FM-c) gives
+\[
+C^-(P_0)\le1+f(1)=1-24\,\mu(R_5(\varepsilon_1)) .
+\]
+As $\varepsilon_1\to0$, $\mu(R_5(\varepsilon_1))\to\mu(R_5)=I_5$ (monotone convergence). This proves Theorem~\ref{thm:ceiling}. $\square$
+
+\begin{remark}[The five-prime shape is forced]
+Because the score of $g^{**}$ is non-zero only on $R_5$ (Lemma G), Ford and Maynard's identity relating $\int(1\star g)f\,d\mu$ to $f(1)$ for $f\in\mathscr F_\eta$ gives $f(1)=24\int_{R_5}f\,d\mu$ for every admissible $f$ (up to the margin issues of Section~\ref{sec:patch}). So every optimal impostor equals $-1$ almost everywhere on $R_5$: the deletion of the five-prime numbers is the only way to reach the ceiling. It is stated for orientation and is not used.
+\end{remark}
+
+\begin{remark}[A fixed margin]
+At a fixed $\eta>0$ the same construction at $P_\eta$ (pieces $<\tfrac14+\eta$, pair sums $>\tfrac13-\eta$, with the same shrinking at the lower edge) gives $C^-(P_\eta)\le1-24V_5(\tfrac14+\eta,\tfrac13-\eta)$, where $V_5(\theta,T)$ is the $\mu$-mass of five-part vectors with parts $<\theta$ and pair sums $>T$; this is $<1-24I_5$ for $0<\eta\le\tfrac1{100}$, for example at most $0.961061978$ at $\eta=\tfrac1{1000}$ and $0.963354159$ at $\eta=\tfrac1{10000}$. So the value $1-24I_5$ is approached as $\eta\to0$ but is not reached at any fixed margin. This remark is not used elsewhere. Its two numbers come from rigorous enclosures computed by the program of Section~\ref{sec:numerics}, with $(\theta,T)=(\tfrac{251}{1000},\tfrac{997}{3000})$ and $(\tfrac{2501}{10000},\tfrac{9997}{30000})$: $1-24V_5\in[0.961061971555812,\ 0.961061971696970]$ and $[0.963354158315542,\ 0.963354158474963]$. The bound $f\ge-1$ at $P_\eta$ (the analogue of the bounds above), which the first sentence needs, is not written out here, so that sentence is argued rather than proved.
+\end{remark}
+
+\subsection{How the ceiling applies to Merikoski's information}
+Besides (M1), (M2) and (M3) of Section~\ref{sec:inputs} at $P_\eta$, the proof of Theorem~\ref{thm:main} uses three simple properties of $a_n$: $a_n\ge0$, the support property (E1), and the $a$-side bound of Lemma 1. All three hold for every sequence with $0\le a_n\le Cb_n$ (the $a$-side of Lemma 1 then follows from its $b$-side). The impostor of (FM-c) has $b_n=1$, so it does not have the support property (E1); this is one reason for the replacement of $b_n$ described below. The impostor sequences of (FM-c) satisfy (I) at $\gamma=\tfrac34$ and (II) on $[\tfrac14,\tfrac13]$ with all divisor-bounded coefficients. Hence:
+\begin{itemize}
+\item they satisfy the conclusion of (M2) for every $\eta>0$: (M2) is (II) for a dyadic sub-range of $[X^{1/4+\eta},X^{1/3-\eta}]$ and for special coefficients;
+\item (M3) is a property of coefficients, not of the sequence, and holds as it stands;
+\item (M1) is a statement about $\sum_m\alpha(m)S(\mathcal A_m,X^{\nu})$ with $m\le X^{3/4-\eta}$. Merikoski deduces it from the Type I and Type II estimates. For the impostor it follows directly. The function $f$ vanishes on vectors with a component $\le\tfrac1{12}$. In the construction of \cite[\S6.2]{FM}, $w_n=h(v(n))$ for square-free $n$ \cite[(6.7)]{FM}, where $h$ is supported on coagulations of points of $R_5(\varepsilon_1)$, as $f$ is; $w_n=0$ for the other $n$ (the sum \cite[(6.9)]{FM} runs over square-free numbers); and the final sequence uses $w_n/(1+\delta)$. Ford and Maynard normalize $v(n)$ by $\log n$, so $w_{mr}=0$ unless every prime factor of $mr$ exceeds $(mr)^{1/12}>X^{1/12}>X^\nu$. The sifting condition in (M1) is then automatic, and the difference of the two sides of (M1) is a sum $\sum_{m\le X^{\gamma}}\alpha(m)\sum_r w_{mr}$, which (I) bounds.
+\end{itemize}
+The replacement of $b_n=1$ by Merikoski's comparison sequence $b_n$ (for which the same $f$ works, because $b_n=2^{k+1}$ on square-free products of $k$ primes $\equiv1\pmod 4$ and these primes have relative density $2^{-1}$ each, exactly as in the proof of Proposition B2) is argued here and not written out in full. Concretely, the impostor is $a_n:=b_n(1+w'_n)$, where $w'_n=w_n/(1+\delta)$ are the weights of the proof of \cite[Theorem 6.3(b)]{FM} described above. Then $0\le a_n\le Cb_n$, so $a_n$ has the three properties listed at the start of this subsection; (M2) holds trivially by the support of $w'$; and (M1) reduces, as above, to the analogue of \cite[(6.8)]{FM} for $\sum_r b_{mr}w'_{mr}$. Let $m$ have $t$ prime factors, all $\equiv1\pmod4$ (otherwise $b_{mr}=0$), and let $mr$ be square-free with $k$ prime factors. Only $r$ whose $k-t$ prime factors are all $\equiv1\pmod4$ contribute, and they have relative density $2^{-(k-t)}$; the weight $b_{mr}=2^{k+1}$ times this density is $2^{t+1}$, which does not depend on $k$. So the main terms cancel by \cite[(6.2)]{FM} exactly as for $b_n=1$, and the error terms need only the prime number theorem for primes $\equiv1\pmod4$ (E3). The weight on the primes is $\sum_pa_p=(1+w'_p)\sum_pb_p$, with the same constant $w'_p=z/(1+\delta)$ for every prime as in the proof of \cite[Theorem 6.3(b)]{FM}, where $|z-f(1)|\le\delta$. So, strictly, Theorem~\ref{thm:ceiling} is proved in the Ford--Maynard model, and its transfer to Merikoski's exact formulation is argued. Theorem~\ref{thm:main} does not depend on this transfer.
+
+\section{Numerical values and computer checks}\label{sec:numerics}
+
+\textbf{What the proofs need from computers.} Only the decimal value of $1-24I_5$ (for the statement of Theorem~\ref{thm:main} and the bound $f(1)\ge-1$, for which any crude bound $24I_5<1$ would do) and the explicit constants of Theorem M. Everything else is proved by hand. The lattice checks below were made as independent tests of Lemmas G and P and of the impostor; the proofs do not rely on them.
+
+All scripts are Python 3 with the standard library only, run on a laptop; each run takes about two minutes or less and under 40 MB.
+
+\subsection{The value of \texorpdfstring{$1-24I_5$}{1-24 I5}}
+\begin{itemize}
+\item \textbf{Enclosure.} $1-24I_5\in[0.963602464048102,\ 0.963602464217826]$, so $I_5\in[0.001516563990924,\ 0.001516563997996]$. Method: the polytope $R_5$ (in the coordinates $x_1,\dots,x_4$) is described by its vertices, computed exactly; it is split into simplices by a pulling triangulation; on each simplex the integrand $1/(x_1\cdots x_5)$ is integrated by a Grundmann--M\"oller cubature rule that is exact for all polynomials of degree $\le13$, with the remainder bounded by a Taylor majorant whose radius is rounded upward; all arithmetic is in exact rationals. Script \texttt{v5\_rig\_sk.py} with arguments \texttt{1/4 1/3 1e-11 6}, about 40 seconds.
+\item \textbf{Independent floating-point values.} Nested Gauss--Legendre quadrature (orders 10 to 32 agree) gives $1-24I_5=0.963602464132964$, inside the enclosure; a Monte Carlo estimate with $2\cdot10^6$ samples gives $I_5=1.5142\cdot10^{-3}\pm3.8\cdot10^{-6}$.
+\end{itemize}
+
+\subsection{The constants of Theorem M}
+Exact rational arithmetic gives $A=672\hat M+K\hat P=8{,}169{,}063.77\ldots$ with the unrounded values of $\hat M$ and $\hat P$, and $A\le8{,}169{,}076$ with the rounded values printed in Theorem M; both are $\le8.17\cdot10^6$. It also gives the counts $4522$ and $672$, and $c(10^{-9})\ge0.955433$, $c(10^{-10})\ge0.962785$, $c(10^{-11})\ge0.963520$. The maximum of $\omega$ on $[2,3]$, $0.5671433\ldots$, is computed from the closed form. Script \texttt{constants.py} (under one second); an independent script \texttt{consts\_I5\_omega.py} reproduces all of these.
+
+\subsection{Tests of Lemma G and Lemma P}
+\begin{itemize}
+\item \textbf{Lemma G.} For $N=301,421,601,1009,1201$, every vector with parts in $\tfrac1N\mathbb Z$ in $H_{\rm over}(P_0)$ (3{,}449{,}147 vectors in all) was enumerated and $(1\star g^{**})$ evaluated exactly: the only values are $0$ and $-24$, and $-24$ occurs exactly on the five-part vectors with all parts $<\tfrac14$. The denominators were chosen so that the lattices contain points on and near every threshold.
+\item \textbf{Lemma P.} For $\eta=\tfrac1{360}$, $N=720$ and sums $S/N$ with $S=720,721,722$ (1{,}289{,}067 vectors), and $\eta=\tfrac1{480}$, $N=960$, $S=960,961,962$ (3{,}369{,}672 vectors), every lattice vector with parts $\ge\nu$ and no proper subsum in $[\theta,T]$ was enumerated: $0$ failures of (a) or (b), and no positive value even with patch weight $K=5$. Control: with the weight $+5$ on five $\mathsf L$-parts removed, the test reports $749$ failures (all with value $-5$ where $0$ is required), so it can see a wrong weight.
+\item \textbf{Random exact tests} at the real margin $\eta=10^{-4}$: 458{,}124 exact rational vectors near the walls with sums in $[1,1+\eta]$, $0$ failures.
+\item Two programs written independently (one enumerates with \texttt{itertools}, the other by a depth-first search pruned by subset sums and a dynamic program over subset sums) agree on every vector count.
+\item \textbf{Repeated prime factors} (for the Remark ``The Ford--Maynard model'' in Section~\ref{sec:proof1}). For $N=301,421,601,1009$, every vector of $H_{\rm over}(P_0)$ with parts in $\tfrac1N\mathbb Z$ and a repeated part was enumerated (162{,}183 vectors at $N=1009$), and the divisor sum of $g^{**}$, with each distinct sub-multiset counted once, was computed exactly. It is positive on 38{,}073 of them at $N=1009$ (374, 1{,}255 and 5{,}099 at the other three), and on every one of these some repeated part $y$ has $2y\le\tfrac34$. Script \texttt{repeated\_parts\_gss.py}, written separately from the others.
+\end{itemize}
+
+\subsection{The impostor}
+Rigorous upper Riemann sums for the relaxed integral of Section~\ref{sec:ceiling} give $\sup_\alpha 2\alpha I_C\le0.404$ in case $\{3,1,1\}$ (an independent padded floating-point bound for the same relaxed integral is $0.3991$; with all conditions kept, a floating-point computation gives a maximum of about $0.31$), against $\le\tfrac67\log3<0.942$ by hand.
+
+\subsection{Scripts}
+The scripts that accompany this paper, with their arguments and run times, are listed in the README of the repository that contains it.
+
+\section{Merikoski's second theorem}\label{sec:thm2}
+Merikoski also proved that $\sum_{X<p\le2X}a^{(2)}_p\ge0.1\sum_{X<p\le2X}b_p$ for the primes $p=a^2+(c^3+d^3)^2$, with weight $\Omega(c,d)=9c^2d^2/(c^3+d^3)$ and Type I and Type II information at $(\tfrac56,\tfrac16,\tfrac1{18})$ with a margin. This paper does not improve that constant; this section records what the method gives there.
+\begin{itemize}
+\item \textbf{The bridge carries over.} Theorem B holds for $a^{(2)}$ with $\theta_2=\tfrac16+\eta$, $T_2=\tfrac29-\eta$, $\nu_2=\tfrac1{18}-2\eta$ and Type I level $\tfrac56-\eta$, by the same proof: (M1)--(M3) are stated in [M] for $j=2$ as well; a $\nu_2$-rough $n\le2X$ has at most $18$ prime factors, so $12$ becomes $18$ throughout; and Lemma 1 needs only $\Omega(c,d)\le9(c^3+d^3)^{1/3}$ and $\sum_{c^3+d^3\le Y}\Omega(c,d)\ll Y$. The list of changes has been checked, but this proof is not written out line by line here.
+\item \textbf{No sieve with a proof.} A sieve found by linear programming over 161 shape classes has value about $0.9955$ (Monte Carlo $0.99555\pm10^{-4}$, and $0.99561\pm4\cdot10^{-5}$ in an independent run) and showed no violation of hypothesis (H) on lattices and on about 570{,}000 random points. Its weights are not clean (fractional, some near $\pm200$), and it has no Lemma-G-type proof yet. The analogous ceiling from the shapes of seven primes alone is about $0.997$ (floating point only; shapes of eight primes also occur at this point).
+\item \textbf{So no constant above $0.1$ is proved here for the second theorem.} What is missing is a sieve satisfying (G1)--(G3) and (H) at $(\tfrac56,\tfrac16,\tfrac1{18})$ with a margin, proved by a case analysis like Lemma G, and a rigorous value of its integral.
+\end{itemize}
+
+\section{Li's primes \texorpdfstring{$x^3+2y^3$}{x\textasciicircum 3+2y\textasciicircum 3} with \texorpdfstring{$y$}{y} small}\label{sec:li}
+Heath-Brown \cite{HB01} proved an asymptotic formula for the number of primes of the form $x^3+2y^3$. Xiannan Li \cite{LiArxiv,Li} went further, to the thinner set in which $y$ is about $x^{1-g}$, and proved that these primes still occur in the expected order of magnitude. This section applies the method of this paper to Li's theorem. There are two differences from Merikoski's case. The constant found here is not shown to be best possible. And the step from Ford and Maynard's model to Li's own estimates is given as an outline (Claim~L in \S\ref{sec:li-claim}), not as a proof written out like Sections~\ref{sec:bridge}--\ref{sec:bridgeproofs}.
+
+In this section only, $X,\eta,\gamma,\theta,T,\nu$ and $\tau$ have the meanings given below. Li writes $\gamma$ for the exponent called $g$ here, and $\nu$ for the ratio called $\varrho$ here. [L] is the arXiv version of Li's paper \cite{LiArxiv}, whose numbering is used throughout, and [HB] is Heath-Brown's paper \cite{HB01}.
+
+\subsection{Li's theorem}\label{sec:li-thm}
+Let $K=\mathbb Q(\sqrt[3]2)$, which has class number $1$, and let $N$ be the norm of ideals of its ring of integers. Let $X$ be large, $\eta:=(\log X)^{-B_0}$ with Li's absolute constant $B_0$, $0<g<\tfrac5{67}$ and $Y:=X^{1-g}$. Li compares two sets of ideals [L, \S2]:
+\begin{gather*}
+\mathcal A:=\{(x+y\sqrt[3]2):\ X<x\le X(1+\eta),\ Y<y\le Y(1+\eta),\ (x,y)=1\},\\
+\mathcal B:=\{J:\ 3X^3<N(J)<3X^3(1+\eta)\}.
+\end{gather*}
+Let $\pi(\mathcal C)$ be the number of prime ideals in $\mathcal C$. No prime ideal of degree greater than one divides an element of $\mathcal A$ [L, Lemma~1], so $\pi(\mathcal A)$ is the number of pairs $(x,y)$ in the box with $(x,y)=1$ and $x^3+2y^3$ prime. The condition $(x,y)=1$ can be dropped here, since a common factor $d>1$ of $x$ and $y$ gives $d^3\mid x^3+2y^3$. Let $\nu_p$ be the number of solutions of $t^3\equiv2\pmod p$, $\sigma_0:=\prod_p(1-(\nu_p-1)/p)$ and $\varrho:=\sigma_0\eta Y/(3X^2)$. Li states the conjecture [L, \S2]
+\[
+\pi(\mathcal A)\sim\varrho\,\pi(\mathcal B)\sim\frac{\sigma_0\eta^2XY}{3\log X},
+\]
+and I call $\sigma_0\eta^2XY/(3\log X)$ the \emph{expected count}. Li's Theorem~1 is that $\pi(\mathcal A)\asymp\eta^2XY/\log X$ for every $0<g<\tfrac5{67}$ and large $X$. Li's proof follows Heath-Brown's: a Buchstab decomposition whose terms are computed by Type I and Type II estimates where possible and bounded by sieve bounds elsewhere. The bounded terms are five losses $c_3,c_5,c_6,c_7,c_8$ [L, Proposition~1], and the last display of [L, \S2] is the lower bound $\pi(\mathcal A)\ge0.392(1-\epsilon)\eta^2\sigma_0XY/\log X$.
+
+\emph{A note on the version I read.} In the last step of the arXiv version of Li's paper (arXiv:2111.05403v1, the only arXiv version), as I read it, the five losses are measured in the unit $\sigma_0\eta^2XY/\log X$, which is three times the expected count, so that on the scale of the expected count they add up to about $1.8$ times that count, and the printed constant $0.392$ does not follow from the printed numbers;\footnote{Li's Proposition~1 and [L, \S4.4] give the five losses as multiples of $\sigma_0\eta^2XY/\log X$, with sum $-0.608$ [L, \S2], while $\varrho\,\pi(\mathcal B)=\sigma_0\eta^2XY/(3\log X)$. Worked out from Li's own integrals [L, (13)--(15), (25), (26)], the two losses $c_3$ and $c_5$ alone come to about $1.12$ times the expected count. The 2019 preprint on Li's home page has the same last step.} the journal version \cite{Li} may differ, and I have not read it. None of this takes away from Li's method: Claim~L below rests on Li's Type I and Type II estimates, as stated in [L].
+
+\subsection{Li's estimates as Type I and Type II information}\label{sec:li-info}
+Measure sizes against $X^3$. For an ideal $I=P_1\cdots P_k$ with prime ideals $P_i$, $N(P_1)\le\dots\le N(P_k)$, let $v(I):=(\log N(P_i)/\log X^3)_{i\le k}$, so that $|v(I)|=\log N(I)/\log X^3=1+O(1/\log X)$ for $I\in\mathcal A\cup\mathcal B$. Put
+\begin{gather*}
+\tau:=\max\Big(\frac{149}{2000},\,\frac{g+5/67}{2}\Big),\qquad \theta:=\frac{1+\tau}3,\qquad T:=\frac{1-\tau}2,\\
+\nu:=T-\theta=\frac{1-5\tau}6,\qquad \gamma:=1-\theta=\frac{2-\tau}3 .
+\end{gather*}
+Then $\tfrac{149}{2000}\le\tau<\tfrac5{67}$, $\tau>g$, and $\tau$ is at least Li's own choice $\tau_{\rm L}:=(g+5/67)/2$ [L, (4)].
+\begin{itemize}
+\item \textbf{Type II.} Li's Proposition~3, with Li's reduction of the Type II terms to sums of the form [L, (36)] (taken from [HB, \S3]), Lemma~13 of [L] and the step for the terms $e_S$ [L, \S5], gives $U(\mathcal A)-\varrho\,U(\mathcal B)=o(\eta^2XY/\log X)$ for the sums $U(\mathcal C)=\sum_Rc_R\sum_{S:\,RS\in\mathcal C}d_S$. Here $c_R$ is supported on ideals with no prime factor of norm below $X^\delta$, and $S$ is a product of prime ideals whose norms lie in disjoint short boxes, with $N(S)\in[X^{1+\tau_{\rm L}},X^{3(1-\tau_{\rm L})/2}]$. This range contains $[X^{1+\tau},X^{3(1-\tau)/2}]=[(X^3)^\theta,(X^3)^T]$.
+\item \textbf{Type I.} Li's Lemma~2 is a Type I estimate for moduli up to $(XY)^{1-\epsilon}=X^{2-g-\epsilon}$. This exceeds $(X^3)^{\gamma}=X^{2-\tau}$ for small $\epsilon$, since $\tau>g$.
+\end{itemize}
+So Li's estimates give the information of Section~\ref{sec:ceiling} at $P_\tau:=(\gamma,\theta,\nu)$, except that the Type II estimate is for coefficients of this special form only, as Merikoski's is. At $P_\tau$ one has $\gamma=1-\theta$, so Ford and Maynard's set $\mathcal G_2(P_\tau)$ is empty \cite[\S7]{FM}, as at $P_\eta$ in Section~\ref{sec:proof1}.
+
+\subsection{A patched Legendre sieve}\label{sec:li-sieve}
+Let $H_{\rm over}(P_\tau)$ be as in Section~\ref{sec:setup}, with the parameters above: the vectors $x$ with $|x|=1$, $\dim x\ge2$, all parts $\ge\nu$ and no proper subsum in $[\theta,T]$. Complementary subsums add up to $1$, so such an $x$ has no proper subsum in $[1-T,1-\theta]$ either. Call a part an \textbf{s-part} if it lies in $[\nu,1-2\theta)$, and an \textbf{m-part} if it lies in $[1-2\theta,\theta)$. For vectors $y$ with all parts $\ge\nu$ define
+\[
+g_\tau(y):=\begin{cases}
+(-1)^{\dim y}, & |y|<\tfrac12\quad(\text{so }g_\tau(\emptyset)=1),\\
+-1, & |y|=\tfrac12\text{ and }\dim y\text{ is odd},\\
+-\tfrac32, & \dim y=3,\ \text{all three parts are s-parts, and }\tfrac12<|y|<1-T,\\
+0, & \text{otherwise},
+\end{cases}
+\]
+and let $F:=1\star g_\tau$. Without the third line this is the Legendre (inclusion--exclusion) sieve truncated at $|y|<\tfrac12$, of the kind Ford and Maynard use in their proof of Theorem~2.6 \cite{FM}. The third line is a patch. In terms of ideals it subtracts $\tfrac32$ for each product of three prime ideals of norm below $(X^3)^{1-2\theta}$ whose product has norm between $(X^3)^{1/2}$ and $(X^3)^{1-T}$; at $\tau=\tfrac5{67}$, $1-2\theta=\tfrac{19}{67}\approx0.284$ and $1-T=\tfrac{36}{67}\approx0.537$. Without the patch, $F$ is $+6$ on the five-part vectors of case $k=5$ below with $n_2=4$, which lattice tests find; a patch weight $-\delta$ gives $6-4\delta$ there, so $\delta=\tfrac32$ is the smallest constant weight that works.
+
+\begin{named}{Lemma L1 (the sign of the score)}
+Let $0<\tau\le\tfrac5{67}$. Then $F(x)\le0$ for every $x\in H_{\rm over}(P_\tau)$. Moreover, let $x\in H_{\rm over}(P_\tau)$ have $k$ parts and no subsum equal to $\tfrac12$. Then:
+\begin{enumerate}
+\item[(i)] if $k=2$, $F(x)=0$;
+\item[(ii)] if $k=3$, $F(x)=-2$ when all parts are $<\tfrac12$, and $F(x)=0$ otherwise;
+\item[(iii)] if $k=4$, $F(x)=-\tfrac32$ when $x$ has three s-parts and one part in $(T,\tfrac12)$, and $F(x)=0$ otherwise;
+\item[(iv)] if $k=5$, $-2\le F(x)\le0$;
+\item[(v)] if $k=6$, $-15\le F(x)\le0$;
+\item[(vi)] $k\le6$: no vector of $H_{\rm over}(P_\tau)$ has seven or more parts.
+\end{enumerate}
+\end{named}
+\begin{proof}
+For $0<\tau<\tfrac1{11}$, so for $\tau\le\tfrac5{67}$, one checks in one line each: (a) $1-2T=\tau<\nu$; (b) $10\nu>1$; (c) $T+6\nu>1$; (d) $\nu+(1-2\theta)>\theta$. Write $F(x)=\sum_{I\subseteq[k]}g_\tau(x_I)$ and pair each $I$ with its complement; the two sums add up to $1$.
+
+\emph{Even $k$.} Complementary subvectors then have dimensions of the same parity. If no subsum equals $\tfrac12$, exactly one member of each complementary pair has sum $<\tfrac12$, so the first line of $g_\tau$ contributes one value $(-1)^{\dim}$ per pair, and these add up to $\tfrac12\sum_{I}(-1)^{|I|}=0$. A pair with both sums equal to $\tfrac12$ contributes $-2$ or $0$ in place of $-1$ or $+1$, which only lowers $F$. So $F\le-\tfrac32\cdot\#\{\text{patched triples}\}\le0$, with equality when no subsum equals $\tfrac12$. For $k=2$ there are no triples. For $k=4$ a patched triple consists of three s-parts, and its complement, a single part, lies in $(T,\tfrac12)$; a second patched triple would contain that part, which is not an s-part. This gives (iii). For $k=6$ the twenty triples form ten complementary pairs, and the two sums of a pair cannot both exceed $\tfrac12$; so at most ten triples are patched, which gives (v).
+
+\emph{$k=3$.} No proper subvector has three parts, so the patch does not act. If all parts are $<\tfrac12$, the singles give $-3$ and the pairs (whose sums exceed $\tfrac12$) give $0$, so $F=1-3=-2$. If a part exceeds $\tfrac12$, $F=1-2+1=0$; if a part equals $\tfrac12$, $F=-2$.
+
+\emph{$k=5$.} Sort $x_1\le\dots\le x_5$.
+\begin{itemize}
+\item If $x_4\ge\theta$, then $x_4>T$, so $x_1+x_2+x_3<1-2T=\tau<3\nu$: impossible.
+\item If $\theta\le x_5\le\tfrac12$, then $x_5>T$ and $S:=1-x_5\in[\tfrac12,1-T)$. A triple of the other four parts with sum $>T$ would leave a part $<S-T<\tau<\nu$. So all four of these triples are $<\theta$, and $3S<4\theta$, which needs $\tau>\tfrac18$: impossible.
+\item If $\tfrac12<x_5<1-T$, every subvector of $(x_1,\dots,x_4)$ has sum $<\tfrac12$, and these give $(1-1)^4=0$; the subvectors containing $x_5$ give $0$, and no triple is patched. So $F=0$.
+\item $x_5\in[1-T,1-\theta]$ is excluded, and $x_5>1-\theta$ would need $4\nu<\theta$, that is $\tau>\tfrac1{11}$.
+\end{itemize}
+It remains to treat the case in which all parts are $<\theta$. Then every pair has sum $<\theta$ (call the pair small) or $>T$ (big), every single is $<\tfrac12$, and every four-part sum is $>1-\theta>\tfrac12$. Pair each of the ten pairs with its complementary triple. A small pair gives $+1$: its triple has sum $>1-\theta>1-T$, so it is not patched. A big pair with sum in $(T,\tfrac12)$ gives $1-\tfrac32=-\tfrac12$ if its triple is patched and $+1$ otherwise; let $n_2$ and $n_2'$ be the numbers of these. A big pair with sum $\ge\tfrac12$ gives $-1$; let $n_3$ be their number. Hence
+\[
+F=1-5+(10-n_2-n_2'-n_3)+n_2'-\tfrac12n_2-n_3=6-\tfrac32n_2-2n_3 .
+\]
+Two disjoint big pairs would leave a part $<1-2T<\nu$, so the big pairs pairwise intersect; and if $x_i+x_j$ is big, so is $x_{i'}+x_{j'}$ for $i'\ge i$, $j'\ge j$, $i'\ne j'$. So the big pairs form the triangle $\{34,35,45\}$ or a star $\{i5:\ i\ge j\}$, possibly empty. At most one part is an m-part: if $x_4$ and $x_5$ were, then by (d) $x_1+x_4$ and $x_2+x_5$ would exceed $\theta$ and so be disjoint big pairs.
+\begin{itemize}
+\item \emph{Triangle.} If $x_3+x_4\le\tfrac12$, then $x_1+x_2+x_5\ge\tfrac12$ and $x_2+x_5<\theta$, so $x_2\ge x_1>\tfrac12-\theta$; then $x_2+x_4<\theta$ gives $T<x_3+x_4<2(\theta-x_2)<4\theta-1$, which needs $\tau>\tfrac1{11}$. So all three big pairs have sum $>\tfrac12$: $n_3=3$, $n_2=0$ and $F=0$.
+\item \emph{Star.} If $x_1+x_5$ were small, then $x_2+x_3+x_4>1-\theta$ while $x_3+x_4<\theta$, so $x_2>1-2\theta$, and $x_2,\dots,x_5$ would all be m-parts. So the big pairs are exactly $15,25,35,45$, and only $x_5$ can be an m-part. The triple complementary to each big pair consists of three s-parts, so $n_2'=0$, $n_2+n_3=4$ and $F=-2+\tfrac12n_2\in[-2,0]$.
+\end{itemize}
+
+\emph{Seven or more parts.} By (b), $k\le9$. For $k=7,8,9$, (c) shows that no part exceeds $T$, so all parts are $<\theta$. That $H_{\rm over}(P_\tau)$ contains no such vector, for any $\tau\in[0,\tfrac5{67}]$, is a finite computation: an exact branch-and-bound over boxes in rational arithmetic, done by two programs written independently (\S\ref{sec:li-checks}).
+\end{proof}
+
+\begin{named}{Lemma L2 (two pieces)}
+Let $0<\tau\le\tfrac5{67}$ and $x=(y_1,y_2,c)$ with $\nu\le y_1\le y_2<\theta$ and $c=1-y_1-y_2\in(T,\tfrac12)$. Then $x\in H_{\rm over}(P_\tau)$. Moreover, $x$ is a coagulation of a point of Ford and Maynard's set $\mathcal R(P_\tau)$ (Section~\ref{sec:ceiling}) if and only if there is an $a\in(c-\theta,\theta)$ such that none of $y_1+a$, $y_1+c-a$, $y_2+a$, $y_2+c-a$ lies in $[\theta,T]$.
+\end{named}
+\begin{proof}
+The proper subsums of $x$ are $y_1,y_2<\theta$, $c\in(T,\tfrac12)$, $y_1+y_2=1-c\in(\tfrac12,1-T)$ and $y_i+c=1-y_j>1-\theta>T$, and none is in $[\theta,T]$. Here $\mathcal R(P_\tau)$ is the set of vectors with parts in $(0,1-\gamma)=(0,\theta)$, sum $1$ and no proper subsum in $[\theta,T]$.
+
+($\Leftarrow$) The vector $r=(y_1,y_2,a,c-a)$ has parts in $(0,\theta)$ and sum $1$. Its proper subsums are its parts, its triples (which exceed $1-\theta>T$), $y_1+y_2$, $a+(c-a)=c$ and the four mixed pairs. So $r\in\mathcal R(P_\tau)$, and $x$ is a coagulation of $r$.
+
+($\Rightarrow$) Let $r\in\mathcal R(P_\tau)$ coagulate to $x$. Merge the pieces of $y_1$ into one part, and those of $y_2$; then, as long as two pieces of $c$ have sum $<\theta$, merge them. Each merge keeps the vector in $\mathcal R(P_\tau)$, since its parts stay below $\theta$ and its proper subsums are among those of $r$. At the end any two pieces of $c$ have sum $\ge\theta$, hence $>T$. Since $3T/2>\tfrac12>c$, $c$ has at most two pieces, and since $c>\theta$ it has exactly two, $a$ and $c-a$ with $a\in(c-\theta,\theta)$. The four mixed pairs are proper subsums of the final vector, so they avoid $[\theta,T]$.
+\end{proof}
+
+For $\tfrac{149}{2000}\le\tau\le\tfrac5{67}$ let $\mathcal J_\tau$ be the set of vectors $x$ of Lemma~L2 that are not coagulations of points of $\mathcal R(P_\tau)$.
+\begin{theorem}\label{thm:li-model}
+For every $\tau\in[\tfrac{149}{2000},\tfrac5{67}]$,
+\begin{gather*}
+1+\int_{H_{\rm over}(P_\tau)}F\,d\mu\ \ge\ 0.7282,\\
+1+\int_{H_{\rm over}(P_\tau)\setminus\mathcal J_\tau}F\,d\mu\ \ge\ 0.7637 .
+\end{gather*}
+\end{theorem}
+\begin{proof}
+Vectors with a subsum equal to $\tfrac12$ have $\mu$-measure $0$. So by Lemma L1, off a null set: $F=-2$ on the three-part vectors of $H_{\rm over}$ with all parts $<\tfrac12$; $F=-\tfrac32$ on the four-part vectors with three s-parts and one part in $(T,\tfrac12)$; $F\ge-2$ on five parts; $F\ge-15$ on six parts; and $F=0$ elsewhere in $H_{\rm over}$.
+
+A three-part vector of $H_{\rm over}$ with all parts $<\tfrac12$ either has all parts $<\theta$, and then each part is $1$ minus two parts, so all three are m-parts; or it has a part $c\ge\theta$. In the second case $c\in(T,\tfrac12)$, and the other two parts are $<\theta$, since two parts $>T$ would leave a part $<\tau<\nu$; so it is a vector of Lemma~L2. In a four-part vector $(s_1\le s_2\le s_3,c)$ of $H_{\rm over}$ with s-parts $s_i$ and $c\in(T,\tfrac12)$, every pair of s-parts has sum $<\theta$, since a sum $>T$ would leave a part $<1-2T<\nu$. Every vector of Lemma~L2 and every vector of three m-parts lies in $H_{\rm over}$. Hence
+\begin{gather*}
+1+\int_{H_{\rm over}\setminus\mathcal J_\tau}F\,d\mu\ \ge\ 1-2(I_3+J_H)-\tfrac32Q'-2\mu_5-15\mu_6,\\
+1+\int_{H_{\rm over}}F\,d\mu\ \ge\ 1-2(I_3+J)-\tfrac32Q'-2\mu_5-15\mu_6.
+\end{gather*}
+Here, at the given $\tau$, $I_3$ is the $\mu$-mass of the vectors with three m-parts; $J$ is that of the vectors of Lemma~L2, and $J_H:=J-\mu(\mathcal J_\tau)$; $Q'$ is that of the vectors $(s_1\le s_2\le s_3,c)$ with s-parts, $s_2+s_3<\theta$ and $c\in(T,\tfrac12)$; and $\mu_k$ is that of the $k$-part vectors of $H_{\rm over}(P_\tau)$. Rigorous upper bounds, valid for all $\tau\in[\tfrac{149}{2000},\tfrac5{67}]$ at once (each set is replaced by its union over this interval, and $J_H$ is computed through Lemma~L2), are (\S\ref{sec:li-checks})
+\[
+\begin{gathered}
+I_3\le0.0125845,\qquad J\le0.1204209,\qquad J_H\le0.1026734,\\
+Q'\le0.0025711,\qquad \mu_5\le7.555967\cdot10^{-4},\qquad \mu_6\le2.213566\cdot10^{-5}.
+\end{gathered}
+\]
+Exact arithmetic then gives $0.763784$ and $0.728289$ for the two right-hand sides.
+\end{proof}
+
+Ford and Maynard's set $\mathcal H(P_\tau)$ (the vectors of $\mathcal C(\mathcal R(P_\tau))$ with all parts $\ge\nu$) lies in $H_{\rm over}(P_\tau)\setminus\mathcal J_\tau$, and $F\le0$ there by Lemma L1. So their Theorem~7.3(a) \cite{FM}, applied to $g_\tau$ restricted to their set $\mathcal G_1(P_\tau)$ (which does not change $F$ on $\mathcal H(P_\tau)$, as in the Remark ``The Ford--Maynard model'' of Section~\ref{sec:proof1}), gives $C^-(P_\tau)\ge0.7637$ in their model. As there, two steps of this are not written out: the membership of the restriction in their class $\mathscr G_1$ is argued, and the step for integers with a repeated prime factor discussed in that Remark has not been tested for $g_\tau$. Claim~L below does not use their theorem.
+
+\begin{remark}[Values, and what is not claimed]
+Floating-point evaluations of the same integrals give about $0.765$ and $0.730$ at $\tau=\tfrac5{67}$, so the rigorous bounds lose about $0.0015$, from the superset used for $Q'$, the crude weight $-15$ on six parts and the box covers. A floating-point linear program over lattice shapes suggests that the best constant for this information is about $0.80$. That estimate has not been checked independently, and no claim of sharpness is made for $x^3+2y^3$. Li remarks that any $\tau\in(g,\tfrac5{67})$ may be used [L, \S2]. With that remark, the same computation at $\tau=\tfrac1{14},\tfrac1{17},\tfrac1{20}$ gives $0.7824$, $0.8528$ and $0.8935$ in place of $0.7637$ for $g$ below these values; these three bounds have not been recomputed by a second program.
+\end{remark}
+
+\subsection{Claim L: the sieve on Li's own estimates}\label{sec:li-claim}
+\begin{named}{Claim L}
+Let $0<g<\tfrac5{67}$, let $B_0$ be the constant of Li's Theorem~1, $\eta=(\log X)^{-B_0}$ and $Y=X^{1-g}$. For every $\varepsilon>0$ there is $X_0(g,\varepsilon)$ such that for $X\ge X_0(g,\varepsilon)$
+\begin{multline*}
+\#\{(x,y)\in\mathbb Z^2:\ X<x\le X(1+\eta),\ Y<y\le Y(1+\eta),\ x^3+2y^3\text{ prime}\}\\
+\ge\ (0.7637-\varepsilon)\,\frac{\sigma_0\eta^2XY}{3\log X}.
+\end{multline*}
+Without Step~6 below, the same argument gives $0.7282$ in place of $0.7637$.
+\end{named}
+
+\textbf{Status.} Claim L is not proved in this paper. Its proof is outlined below, each step with the estimate that carries it out. An independent checking agent went through every step against the texts of Li and Heath-Brown and found no break. It also found several points that needed repair, none of which changes the constant; the outline includes the repairs. The outline is not written out at the level of Sections~\ref{sec:bridge}--\ref{sec:bridgeproofs}. It takes the following as stated: Li's Lemmas~1--5, 9, 11 and 13, Li's reduction of the Type II terms to the form (36), the step for $e_S$ (which Li obtains ``by a small modification of Lemma 3.9 in [HB]'') and Li's Proposition~3; and Heath-Brown's Fundamental Lemma argument for Lemma~3.5, upper-bound sieve (Lemma~7.1) and bounds (6.4)--(6.5) [HB].
+
+The right-hand side is $0.7637$ times Li's conjectured asymptotic; in Li's unit $\sigma_0\eta^2XY/\log X$ it is $0.2546$. Written out in full, Claim L would give the lower bound of Li's Theorem~1 on its whole range $0<g<\tfrac5{67}$, with an explicit constant.
+
+\emph{Outline of the proof.} Fix $\tau,\theta,T,\nu$ as in \S\ref{sec:li-info}, a small $\delta>0$ (Li's $\delta$) and $z:=(X^3)^{\nu}$. For $\mathcal C\in\{\mathcal A,\mathcal B\}$ let $\mathcal C^*$ be the set of $I\in\mathcal C$ with no prime factor of norm $<z$. For $I\in\mathcal C^*$ let $F(I):=\sum_{D\mid I}g_\tau(v(D))$; for square-free $I$ this is $F(v(I))$, and for a prime ideal it is $g_\tau(\emptyset)=1$. Call a square-free composite $I\in\mathcal C^*$ \emph{visible} if some divisor of $I$ has norm in $[(X^3)^\theta,(X^3)^T]$, and \emph{invisible} otherwise. Then
+\[
+\pi(\mathcal C)=\Sigma_{\rm I}(\mathcal C)-\Sigma_{\rm V}(\mathcal C)-\Sigma_{\rm N}(\mathcal C)-\Sigma_{\rm sq}(\mathcal C),
+\]
+where $\Sigma_{\rm I}(\mathcal C):=\sum_{I\in\mathcal C^*}F(I)$, $\Sigma_{\rm V}$ and $\Sigma_{\rm N}$ are the sums of $F(I)$ over the visible and over the invisible $I$, and $\Sigma_{\rm sq}$ is the sum over the $I\in\mathcal C^*$ that are not square-free.
+\begin{enumerate}
+\item \textbf{Type I.} $\Sigma_{\rm I}(\mathcal C)=\sum_Dg_\tau(v(D))\,S'(\mathcal C_D,z)$, where $S'(\mathcal C_D,w)$ counts the $I\in\mathcal C$ with $D\mid I$ whose cofactor $I/D$ has no prime factor of norm $<w$, and every $D$ in the support has $N(D)<(X^3)^{1-T}$. Expand $S'(\mathcal C_D,z)$ by Buchstab's identity down to $X^\delta$, continuing a term $DP_1\cdots P_j$ only while $N(DP_1\cdots P_j)<(X^3)^{1-T}$. The finished terms $S'(\mathcal C_{DP_1\cdots P_j},X^\delta)$ have moduli below $(X^3)^{1-T}=X^{3(1+\tau)/2}$, well below Li's level $X^{2-g-\epsilon}$. They are treated by the Fundamental Lemma exactly as in Heath-Brown's proof of [HB, Lemma~3.5] (Li's Proposition~1, first bound). That proof treats each modulus separately and adds the errors in absolute value, so the bounded weights $g_\tau(v(D))$ change only constants. In the other terms, $N(DP_1\cdots P_j)$ has just entered $[(X^3)^{1-T},(X^3)^{1-\theta})$; it cannot jump over this window, because each step multiplies by a norm $<z=(X^3)^\nu$ and the window has length $T-\theta=\nu$. The cofactor then has norm in $((X^3)^\theta,(X^3)^T]$, and these crossing terms are Type II sums (Step~2) with the cofactor in the role of $S$, as in Li's terms $U^{(n)}_2$ (``we may take $S=Q$'' [L, \S5]). The result is $\Sigma_{\rm I}(\mathcal A)=\varrho\,\Sigma_{\rm I}(\mathcal B)+(E(\delta)+o(1))\,\varrho\pi(\mathcal B)$ with $E(\delta)\to0$ as $\delta\to0$ (see Step~6 for the form of $E$).
+\item \textbf{Type II.} $F$ is a finite combination of indicators of polyhedra in $v(I)$. Split the visible $I$ according to the first divisor $S$ of norm in the window, in a fixed order of the sub-products of the prime factors, and put $R=I/S$. Box the norms of the prime factors in intervals $[X^{m\xi},X^{(m+1)\xi})$, $\xi=1/\log\log X$, as in [HB, \S3] and [L, \S5]. Inside a box every condition coupling $R$ and $S$ is a condition on $R$ alone, and the cell sums become combinations of sums of the form (36), to which Li's Propositions~2 and~3 apply. Four points need care.
+(a) One ideal can have several representations, so the coefficients $c_R$ are integers up to a bound depending on the number of prime factors, not just $0$ or $1$; split them into $0/1$ pieces (Li's Lemma~13 and the step for $e_S$ are linear in $c_R$).
+(b) Boxes that straddle a boundary hyperplane are bounded above by full box sums of the form (36). Li's Proposition~2 gives $\varrho$ times the same sums on $\mathcal B$, and Li's Lemma~9 bounds those by $O(\xi)\pi(\mathcal B)$, since they lie in slabs of width $O(\xi)$. For a slab defined by a single subsum, Heath-Brown's Lemma~7.1 also works, with $\mathcal Q$ the corresponding sub-product or its complement, whichever has norm below the level.
+(c) Two prime factors of $S$ in the same box do not give the form (36). These terms are bounded by Lemma~7.1 of [HB] with $\mathcal Q$ the pair, whose norm is at most $X^{3(1-\tau)/2}$, at a cost $\ll(\xi/\delta^2)\eta^2XY/\log X$.
+(d) There are $(\log\log X)^{O(1/\delta)}$ boxes, and the error terms in Li's estimates save any power of $\log X$.
+The result is $\Sigma_{\rm V}(\mathcal A)=\varrho\,\Sigma_{\rm V}(\mathcal B)+o(\varrho\pi(\mathcal B))$.
+\item \textbf{The invisible numbers on $\mathcal B$.} Li's Lemma~9, the prime ideal theorem for products of prime ideals over sets whose sections are unions of boundedly many intervals, gives, as Lemma N does in Section~\ref{sec:bridgeproofs}, $\Sigma_{\rm N}(\mathcal B)=\pi(\mathcal B)\big(\int_{H_{\rm over}(P_\tau)}F\,d\mu+o(1)\big)$. On $\mathcal B$, $|v(I)|=1+\log3/\log X^3+O(\eta/\log X)$, and integrating over this shifted shell changes the value by $O(1/\log X)$.
+\item \textbf{The invisible numbers on $\mathcal A$.} Here $|v(I)|\in(1,1+O(\eta/\log X)]$, and Lemma L1, which is about vectors with $|x|=1$, does not apply directly. $F$ can be $+1$ on this shell: a product of two prime ideals whose norms both exceed $X^{3/2}$, which can happen on $\mathcal A$ since $N(I)>X^3$, has $F=g_\tau(\emptyset)=1$. So rescale. If no proper subsum of $v(I)$ lies within $2(|v(I)|-1)$ of one of the thresholds $\theta,T,1-T,1-\theta,\tfrac12,1-2\theta$, then $v(I)/|v(I)|$ has the same score as $v(I)$, and that score is $\le0$: every strict inequality in the proof of Lemma L1 holds with a fixed positive slack (at least $0.016$ for $\tau\le\tfrac5{67}$), which also covers parts slightly below $\nu$. The remaining $I$ lie in thin slabs, in which some sub-product $Q$, or its complement, has norm within a factor $1+O(\eta)$ of $(X^3)^t$ for a threshold $t\le\tfrac12+o(1)$. Heath-Brown's Lemma~7.1, with $\mathcal Q$ the set of such $Q$ (whose norms are below the level), bounds them by $\ll\eta\cdot\eta^2XY/\log X$. Since $\mathcal A$-counts are non-negative, $\Sigma_{\rm N}(\mathcal A)\le o(\varrho\pi(\mathcal B))$.
+\item \textbf{Ideals that are not square-free.} On $\mathcal A$ every prime factor has degree one, and distinct prime factors have distinct norms [L, Lemma~1]. If $P^2\mid(x+y\sqrt[3]2)$ with $N(P)=p\ge z$, then $(x,y)$ lies in the lattice $L_P:=\{(x,y)\in\mathbb Z^2:\ P^2\mid x+y\sqrt[3]2\}$ of determinant $p^2$. A non-zero $(x,y)\in L_P$ has $p^2\mid x^3+2y^3\ne0$, so $\max(|x|,|y|)\ge(p^2/3)^{1/3}$. The shortest vector of $L_P$ can be much shorter than $p$: since $1025^3+2\cdot2032^3=133631^2$, with $133631$ prime, the vector $(1025,2032)$ lies in $L_P$ for a prime ideal $P$ of norm $133631$. But this bound suffices. The box contains $\ll\eta^2XY/p^2+\eta X/p^{2/3}+1$ points of $L_P$ (a standard lattice-point count, for example by Davenport's principle \cite{Dav51} in a reduced basis of $L_P$), and the sum over $z\le p\ll X^{3/2}$ is $\ll\eta^2XY/z+X^{3/2}=o(\eta^2XY/\log X)$, because $2-g>\tfrac32$. On $\mathcal B$ these terms are bounded by [HB, (6.4)--(6.5)] and [L, Lemma~11]. So $\Sigma_{\rm sq}(\mathcal C)=o(\varrho\pi(\mathcal B))$ for both.
+\item \textbf{One more Buchstab step ($0.7282\to0.7637$).} Steps 1--5 give $\pi(\mathcal A)\ge\varrho\pi(\mathcal B)\big(1+\int_{H_{\rm over}}F\,d\mu-E(\delta)-o(1)\big)$, which is the $0.7282$ of Claim L. The vectors of $\mathcal J_\tau$ belong to ideals $I=P_1P_2K$ with $(v(P_1),v(P_2))$ in a fixed finite union of polygons (Lemma~L2), with $F(I)=-2$ and $K$ prime of norm $(X^3)^c$, $c\in(T,\tfrac12)$. They are invisible, and Step~4 drops them on $\mathcal A$; they can be computed instead. Up to a thin slab, $K$ is prime exactly when it has no prime factor of norm below $w:=(X^3)^{c/2}$, so their number is $\sum_{P_1,P_2}S'(\mathcal C_{P_1P_2},w)$, with $S'$ as in Step~1. (This is not Li's $S(\mathcal C_E,w)$, which asks every prime factor of $I$, including those of $E$, to have norm at least $w$.) Expand by Buchstab's identity down to $X^\delta$, continuing a term while the sizes $q_1>\dots>q_j$ of the removed prime ideals satisfy $q_1+\dots+q_j\le c-\theta$. A continued term $S'(\cdot,X^\delta)$ has a modulus of norm at most $(X^3)^{1-\theta}=X^{2-\tau}$, below the Type I level, and is treated as in Step~1. A stopped term has all its pieces $y_1,y_2,q_1,\dots,q_j,c-\sum q_i$ below $\theta$, with sum $1$, and they coagulate to $(y_1,y_2,c)\notin\mathcal C(\mathcal R(P_\tau))$. So they do not form a point of $\mathcal R(P_\tau)$, some proper sub-product has norm in the window, and the term is a Type II sum, treated as in Step~2. On $\mathcal B$, Lemma~9 gives the count $\pi(\mathcal B)(\mu(\mathcal J_\tau)+o(1))$. So the $\mathcal A$-count of this class is $\varrho$ times its $\mathcal B$-count, up to $(E(\delta)+o(1))\varrho\pi(\mathcal B)$, where $E(\delta)=O(\delta^{-C}e^{-c'(\tau-g)/\delta})$: each Fundamental Lemma term saves $e^{-s}$ with $s\gg(\tau-g)/\delta$, and there are at most $3c/\delta$ Buchstab steps.
+\end{enumerate}
+\emph{Conclusion.} With Step~6, $\pi(\mathcal A)\ge\varrho\pi(\mathcal B)\big(1+\int_{H_{\rm over}(P_\tau)\setminus\mathcal J_\tau}F\,d\mu-E(\delta)-o(1)\big)$. Letting $\delta\to0$, Theorem~\ref{thm:li-model} and $\varrho\pi(\mathcal B)\sim\sigma_0\eta^2XY/(3\log X)$ [L, \S2] give Claim L. One constant serves all $g<\tfrac5{67}$: the choice of $\tau$ uses Li's Proposition~3 only for Li's own $\tau_{\rm L}$, and the bounds of Theorem~\ref{thm:li-model} hold for all $\tau\in[\tfrac{149}{2000},\tfrac5{67}]$ at once. As in Theorem~B, Ford and Maynard's Theorem~7.3 is not used. The argument is a Harman-type sieve that only ever puts a boxed product of prime ideals, or a rough cofactor split into boxed prime ideals, in the structured variable of Li's Type II estimate.
+
+\subsection{Computer checks for this section}\label{sec:li-checks}
+All programs are Python~3 with the standard library only.
+\begin{itemize}
+\item \textbf{Enclosures for Theorem~\ref{thm:li-model}.} For $I_3$, $J$ and $Q'$: upper Riemann sums over strips, with monotone bounds for the integrand and inner integrals in closed form, in floating point with every value inflated by a relative $10^{-9}$ (\texttt{li\_pl\_rig\_u.py}). For $J_H$: the same method on the polygons given by Lemma~L2 (\texttt{li\_J\_exact\_u.py}). For $\mu_5$ and $\mu_6$: exact rational box covers, summing the volume times the maximum of $1/(x_1\cdots x_k)$ over the boxes that cannot be excluded (\texttt{bb\_measure.py}). The combination is in exact arithmetic with safe rounding (\texttt{li\_pl\_combine3.py}). Each region is replaced by its union over $\tau\in[\tfrac{149}{2000},\tfrac5{67}]$. Each run takes under two minutes on a laptop.
+\item \textbf{A second computation.} A checking agent rebuilt every part with programs of its own (a strip integrator, an exact branch-and-bound for the box covers and its own enclosure of $Q'$, the finest run on a larger machine) and obtained $0.763799$ and $0.728289$.
+\item \textbf{Seven to nine parts} (Lemma L1(vi)). An exact branch-and-bound in rational arithmetic shows that $H_{\rm over}(P_\tau)$ has no point with $7$, $8$ or $9$ parts for any $\tau\in[0,\tfrac5{67}]$ (\texttt{bb.py}; $1143$, $549$ and $339$ boxes). The checking agent's independent program agrees ($4555$, $2809$ and $403$ boxes), and its test for discarding a box kept every one of $475$ random points of the four- to six-part sets.
+\item \textbf{Tests} (not used in the proofs). On exact integer grids of $H_{\rm over}(P_\tau)$, for $\tau=\tfrac5{67},\tfrac{149}{2000},\tfrac1{14},\tfrac1{20},\tfrac1{40}$ and two to six parts, $F$ is never positive, boundaries included. With the patch removed, positive values (up to $+6$) appear, all on vectors with one m-part and four s-parts. Lemma~L2 passed $4560$ random points, each with $60$ random fragmentations into three and four pieces. A random search finds $F>0$ on the shell $|v|=1+e$ for $e=0.002$ and $0.01$, and never for $e=0$. Among $13163$ lattices $L_P$ tested, $110$ have a shortest vector shorter than $p/10$, and the smallest ratio of the shortest vector to $p^{2/3}$ is $0.822$.
+\item \textbf{Li's losses} (for the note in \S\ref{sec:li-thm}). Two independent recomputations from Li's integrals give $c_3=-0.18612$ and $c_5=-0.18772$ in Li's unit.
+\end{itemize}
+The scripts are listed with the others in the README of the repository that contains this paper.
+
+\section{Other problems}\label{sec:other}
+The argument of this paper has four parts, and none of them is special to $x^2+(y^2+1)^2$:
+\begin{enumerate}
+\item a published lower bound proved by a Harman sieve from Type I and Type II information at some point $P$ with a margin;
+\item a ceiling: an impostor in the Ford--Maynard model that satisfies the information at the limit point and has exactly $C$ times the expected number of primes;
+\item a matching sieve: a function $g$ whose score $1\star g$ is at most $0$ on every Type-II-invisible shape (including the shapes outside Ford and Maynard's set $\mathcal H$), with integral $C-1$, patched for the margin;
+\item a bridge from the paper's own estimates, with their restrictions on coefficients, to the score integral.
+\end{enumerate}
+When the published constant is below $C$, this closes the gap. Section~\ref{sec:li} does parts~3 and~4 for Li's theorem, the first without a ceiling to match and the second only as an outline. Other published constants could be treated in the same way, each with its own ceiling, sieve and checks. None is claimed here.
+
+\section*{Acknowledgements}
+I thank Jori Merikoski, whose estimates are the whole arithmetic content of the main theorem; Xiannan Li and Roger Heath-Brown, whose estimates for $x^3+2y^3$ are the arithmetic content of Section~\ref{sec:li}; and Kevin Ford and James Maynard, whose framework made the exact value visible. The work was done with the help of AI agents (Anthropic's Claude), as described in the introduction. The proofs have not yet had a line-by-line human review, and I would welcome one.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\appendix
+\section{Proof of Lemma G}\label{app:G}
+\subsection{The six-part lemma}
+\begin{named}{Lemma 5 (six parts)}
+No generic $x\in H_{\rm over}(P_0)$ has all parts $<\tfrac14$ and six or more parts.
+\end{named}
+\begin{proof}
+Every part is $>\tfrac1{12}$ (genericity) and every proper subsum avoids $[\tfrac14,\tfrac13]$.
+
+\emph{Exactly six parts.} Call a part small if $<\tfrac16$, big otherwise. Two smalls sum to $<\tfrac13$, hence to $<\tfrac14$ (``light''). Two bigs sum to $\ge\tfrac13$, hence to $>\tfrac13$ (``heavy''). A small plus a big exceeds $\tfrac1{12}+\tfrac16=\tfrac14$, hence is heavy. A perfect matching into three heavy pairs sums to $>1$; into three light pairs, to $<\tfrac34$. Let $\sigma$ be the number of smalls. If $\sigma\le3$, pair each small with a big and the remaining bigs among themselves: all heavy, contradiction. If $\sigma=6$: all light, contradiction. If $\sigma=4$: the smalls form two light pairs ($<\tfrac12$) and the two bigs are $<\tfrac14$ each: total $<1$. If $\sigma=5$: the big is $<\tfrac14$, so the smalls sum to $>\tfrac34$; but the two largest smalls $a\le b$ form a light pair, so $a<\tfrac18$, the other three smalls are $\le a<\tfrac18$, and the smalls sum to $<\tfrac14+\tfrac38<\tfrac34$.
+
+\emph{Seven or more parts.} If $\sigma\le1$, the $\ge6$ bigs sum to $\ge1$ and the total exceeds $1$. Otherwise merge two smalls (a light pair, sum in $(\tfrac16,\tfrac14)$) into one part. Every proper subsum of the merged vector is a proper subsum of $x$, so it is again a generic point of $H_{\rm over}(P_0)$ with all parts $<\tfrac14$, with one part fewer. Repeat until six parts remain.
+\end{proof}
+\subsection{Proof of Lemma G}
+Every part $c$ is a proper subsum (as $\dim x\ge2$), and so is $1-c$. So $c\notin[\tfrac14,\tfrac13]$, $c\notin[\tfrac23,\tfrac34]$, $c\ne\tfrac12$, $c>\tfrac1{12}$, and $c<\tfrac{11}{12}$. Hence every part lies in $\mathsf L=(\tfrac1{12},\tfrac14)$, $\mathsf M=(\tfrac13,\tfrac12)$, $\mathsf{Mh}=(\tfrac12,\tfrac23)$ or $\mathsf U=(\tfrac34,\tfrac{11}{12})$. Parts in $\mathsf{Mh}\cup\mathsf U$ have weight $0$, and every non-zero row of the table involves only $\mathsf L$- and $\mathsf M$-parts. Let $a$ be the number of $\mathsf L$-parts. Three facts:
+\begin{itemize}
+\item (i) three $\mathsf L$'s sum to $>\tfrac14$, hence to $>\tfrac13$;
+\item (ii) $\mathsf L+\mathsf M<\tfrac34$, and $\mathsf L+\mathsf M\notin[\tfrac23,\tfrac34]$ (its complement is a proper subsum), so $\mathsf L+\mathsf M<\tfrac23$: every $(\mathsf L,\mathsf M)$ pair gets $+1$;
+\item (iii) every $\mathsf L$-pair sums to $<\tfrac12$, so gets $+1$.
+\end{itemize}
+The big parts: at most one $\mathsf U$; a $\mathsf U$ plus an $\mathsf M$ or $\mathsf{Mh}$ exceeds $1$; at most two parts from $\mathsf M\cup\mathsf{Mh}$; two $\mathsf{Mh}$ exceed $1$. So the multiset of big parts is one of $\{\mathsf U\},\{\mathsf M,\mathsf{Mh}\},\{\mathsf M,\mathsf M\},\{\mathsf{Mh}\},\{\mathsf M\},\emptyset$. Each case below lists the non-zero terms of $(1\star g^{**})(x)=\sum_{y\subseteq x}g^{**}(y)$; the full vector $x$ always gets $0$.
+\begin{enumerate}
+\item $\{\mathsf U\}$: the rest sums to $<\tfrac14$, so it is one or two $\mathsf L$'s. $(\mathsf L,\mathsf U)$: $1-1=0$. $(\mathsf L,\mathsf L,\mathsf U)$: $1-2+1=0$ (the pair is $<\tfrac14$).
+\item $\{\mathsf M,\mathsf{Mh}\}$: they sum to $>\tfrac56$, so $a\le1$. $(\mathsf M,\mathsf{Mh})$: $1-1=0$. $(\mathsf L,\mathsf M,\mathsf{Mh})$: $1-2+1=0$ (by (ii)).
+\item $\{\mathsf M_1,\mathsf M_2\}$: $\mathsf M_1+\mathsf M_2\in(\tfrac23,1)$ is a proper subsum not in $[\tfrac23,\tfrac34]$, so it is $>\tfrac34$ and the rest is one or two $\mathsf L$'s. $(\mathsf L,\mathsf M_1,\mathsf M_2)$: $1-3+2=0$. $(\mathsf L_1,\mathsf L_2,\mathsf M_1,\mathsf M_2)$: the $\mathsf L$-pair is $<\tfrac14$ ($+1$); four $(\mathsf L,\mathsf M)$ pairs ($+4$); the triples $\mathsf L_1+\mathsf L_2+\mathsf M_j=1-\mathsf M_k\in(\tfrac12,\tfrac23)$ ($-1$ each, $-2$); value $1-4+1+4-2=0$.
+\item $\{\mathsf{Mh}\}$ only: $\Sigma\mathsf L=1-\mathsf{Mh}\in(\tfrac13,\tfrac12)$, so $a\ge2$; and $a\le4$, since five $\mathsf L$'s with all ten triples $>\tfrac13$ (by (i)) would give $6\,\Sigma\mathsf L>\tfrac{10}3$. Every $\mathsf L$-triple is in $(\tfrac13,\tfrac12)$ ($-1$), every $\mathsf L$-quadruple is $<\tfrac12$ ($+1$), and every subvector containing $\mathsf{Mh}$ gets $0$. Value $\sum_{j=0}^{a}(-1)^j\binom aj=0$.
+\item $\{\mathsf M\}$ only, $(\mathsf L^a,\mathsf M)$: $\Sigma\mathsf L=1-\mathsf M\in(\tfrac12,\tfrac23)$, so $a\ge3$; and $a\le5$, since two disjoint $\mathsf L$-triples exceed $\tfrac23$. Every $\mathsf L$-subset of size 4 or 5 sums to $\le\Sigma\mathsf L<\tfrac23$.
+\begin{itemize}
+\item $a=3$: an $\mathsf L$-pair $<\tfrac14$ would leave a third $\mathsf L>\tfrac14$; so all three pairs are $>\tfrac13$; each $(\mathsf L,\mathsf L,\mathsf M)$ sums to $1-\mathsf L>\tfrac34$ ($0$); the $\mathsf L$-triple is $\Sigma\mathsf L\in(\tfrac12,\tfrac23)$ ($-3$). Value $1-4+3+3-3=0$.
+\item $a=4$: call an $\mathsf L$-pair light if $<\tfrac14$ and normal if $>\tfrac13$. $(\mathsf L_i,\mathsf L_j,\mathsf M)$ sums to $1-(\mathsf L_k+\mathsf L_l)$, which is $<\tfrac23$ exactly when the complementary pair is normal. In each of the three perfect matchings the two pairs sum to $\Sigma\mathsf L>\tfrac12$, so not both are light; both normal would give $\Sigma\mathsf L>\tfrac23$. So there are exactly three normal pairs, and three triples $(\mathsf L,\mathsf L,\mathsf M)$ get $-1$. No $\mathsf L$-triple exceeds $\tfrac12$: if $\mathsf L_1+\mathsf L_2+\mathsf L_3>\tfrac12$ then $\mathsf L_4<\tfrac16$; if some $\mathsf L_i+\mathsf L_4$ ($i\le3$) were normal, the complementary pair $\mathsf L_j+\mathsf L_k$ would be light and $\mathsf L_i>\tfrac12-\tfrac14$, impossible; so all $\mathsf L_i+\mathsf L_4$ are light, all $\mathsf L_j+\mathsf L_k$ ($j,k\le3$) are normal, but $\mathsf L_i<\tfrac14-\mathsf L_4<\tfrac16$ gives $\mathsf L_j+\mathsf L_k<\tfrac13$, a contradiction. So the four $\mathsf L$-triples get $-1$ (they are $>\tfrac13$ by (i)). Value $1-5+6+4-4-3+1=0$.
+\item $a=5$: a normal pair would leave three $\mathsf L$'s summing to $>\tfrac13$, so $\Sigma\mathsf L>\tfrac23$; hence all ten pairs are light. A triple $>\tfrac12$ would leave two $\mathsf L$'s summing to $<\tfrac16$, impossible; so all ten triples lie in $(\tfrac13,\tfrac12)$ ($-10$). Each $(\mathsf L,\mathsf L,\mathsf M)$ sums to $1-(\text{three }\mathsf L\text{'s})<\tfrac23$ ($-10$). Five quadruples ($+5$), one quintuple ($+5$). Value $1-6+10+5-10-10+5+5=0$.
+\end{itemize}
+\item No big part: all parts in $\mathsf L$, so $a\ge5$ (sum $1$), and $a=5$ by Lemma 5. A light pair would leave three $\mathsf L$'s summing to $>\tfrac34$, impossible; so all ten pairs are $>\tfrac13$ and $x\in R_5$. Pairs $+10$; triples sum to $1-(\text{pair})\in(\tfrac12,\tfrac23)$, $-3$ each, $-30$; quadruples sum to $>\tfrac34$, $0$. Value $1-5+10-30=-24$. $\square$
+\end{enumerate}
+Conversely every point of $R_5$ (five parts $<\tfrac14$, all pair sums $>\tfrac13$, sum $1$) lies in $H_{\rm over}(P_0)$: its singles are $<\tfrac14$, pairs $>\tfrac13$, triples $>\tfrac12$, quadruples $>\tfrac34$.
+
+\end{document}

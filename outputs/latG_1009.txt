@@ -1,0 +1,1 @@
+Lemma G lattice N=1009: 1105636 vectors of H_over(P0) (all generic); values [(-24, 522501), (0, 583135)]; failures 0 []; 31.1s

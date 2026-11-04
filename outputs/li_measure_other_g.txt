@@ -1,0 +1,6 @@
+d 6 g in [1/14, 1/14] W0 1/256 boxes 5027 surviving 1266 mu upper bound <= 6.177264e-05
+d 5 g in [1/14, 1/14] W0 1/512 boxes 33705 surviving 13571 mu upper bound <= 8.635342e-04
+d 6 g in [1/17, 1/17] W0 1/256 boxes 2085 surviving 607 mu upper bound <= 2.151640e-05
+d 5 g in [1/17, 1/17] W0 1/512 boxes 16525 surviving 6897 mu upper bound <= 3.261687e-04
+d 6 g in [1/20, 1/20] W0 1/256 boxes 2583 surviving 615 mu upper bound <= 1.732576e-05
+d 5 g in [1/20, 1/20] W0 1/512 boxes 14741 surviving 5121 mu upper bound <= 2.015449e-04

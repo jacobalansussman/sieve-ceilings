@@ -1,0 +1,35 @@
+grid: tau=5/67 N=335  theta*N=120.000 T*N=155.000 nu*N=35.000
+  k=2: grid vectors 133, in S 97, max F 0 at (35, 300), min F 0
+  k=3: grid vectors 4524, in S 1566, max F 0 at (35, 35, 265), min F -2
+  k=4: grid vectors 55539, in S 3361, max F 0 at (35, 35, 35, 230), min F -3/2
+  k=5: grid vectors 273052, in S 1780, max F 0 at (37, 37, 37, 45, 179), min F -2
+  k=6: grid vectors 526461, in S 599, max F -15 at (39, 59, 59, 59, 59, 60), min F -15
+  k=7: grid vectors 343074, in S 0, max F None at None, min F None
+grid: tau=149/2000 N=331  theta*N=118.553 T*N=153.170 nu*N=34.617
+  k=2: grid vectors 131, in S 96, max F 0 at (35, 296), min F 0
+  k=3: grid vectors 4370, in S 1545, max F 0 at (35, 35, 261), min F -2
+  k=4: grid vectors 52272, in S 3523, max F 0 at (35, 35, 35, 226), min F -3/2
+  k=5: grid vectors 247877, in S 2049, max F 0 at (36, 36, 36, 46, 177), min F -2
+  k=6: grid vectors 453091, in S 755, max F -15 at (36, 59, 59, 59, 59, 59), min F -15
+  k=7: grid vectors 270775, in S 0, max F None at None, min F None
+grid: tau=1/14 N=293  theta*N=104.643 T*N=136.036 nu*N=31.393
+  k=2: grid vectors 115, in S 83, max F 0 at (32, 261), min F 0
+  k=3: grid vectors 3333, in S 1111, max F 0 at (32, 32, 229), min F -2
+  k=4: grid vectors 34104, in S 2060, max F 0 at (32, 32, 32, 197), min F -3/2
+  k=5: grid vectors 135114, in S 1055, max F 0 at (33, 33, 33, 38, 156), min F -2
+  k=6: grid vectors 198230, in S 372, max F -15 at (33, 52, 52, 52, 52, 52), min F -15
+  k=7: grid vectors 87816, in S 0, max F None at None, min F None
+grid: tau=1/20 N=307  theta*N=107.450 T*N=145.825 nu*N=38.375
+  k=2: grid vectors 115, in S 77, max F 0 at (39, 268), min F 0
+  k=3: grid vectors 3104, in S 760, max F 0 at (39, 39, 229), min F -2
+  k=4: grid vectors 26351, in S 987, max F 0 at (39, 39, 68, 161), min F -3/2
+  k=5: grid vectors 70673, in S 389, max F 0 at (48, 53, 53, 53, 100), min F -2
+  k=6: grid vectors 46461, in S 115, max F -15 at (41, 53, 53, 53, 53, 54), min F -15
+  k=7: grid vectors 3120, in S 0, max F None at None, min F None
+grid: tau=1/40 N=251  theta*N=85.758 T*N=122.362 nu*N=36.604
+  k=2: grid vectors 89, in S 52, max F 0 at (37, 214), min F 0
+  k=3: grid vectors 1704, in S 184, max F 0 at (37, 37, 177), min F -2
+  k=4: grid vectors 8739, in S 61, max F 0 at (38, 38, 47, 128), min F -3/2
+  k=5: grid vectors 10083, in S 12, max F 0 at (42, 42, 42, 42, 83), min F -2
+  k=6: grid vectors 1057, in S 3, max F -15 at (40, 42, 42, 42, 42, 43), min F -15
+  k=7: grid vectors 0, in S 0, max F None at None, min F None

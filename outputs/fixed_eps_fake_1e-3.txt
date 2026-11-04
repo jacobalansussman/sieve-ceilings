@@ -1,0 +1,4 @@
+eps0 = 1/1000: theta = 0.251000, T = 0.332333
+  C shapes: sup 2 alpha I_full <= 0.414212 (cell alpha in [0.5828, 0.5833])  -> f >= -0.414212
+  E shapes: t0 = 0.324037, sigma = 0.984064, p >= 0.213873 -> f >= -0.594728
+OK: f5 >= -1 on every coagulation shape for all 0 < eps <= eps0  [enclosure, padded float]

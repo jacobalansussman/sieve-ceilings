@@ -1,0 +1,1 @@
+random_P seed=2 eta=1000e-7: 1500000 trials, kept 155163 (dim<=12, parts>=nu, no subsum in [theta,T]); not near-degenerate 112654 (value -24: 121, 0: 112533); near-degenerate 42509; (a) failures 0 []; (b) failures 0 []; 20.0s

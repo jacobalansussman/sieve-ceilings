@@ -1,0 +1,3 @@
+eta=1/360 N=720 S=722 (|x| = 361/360 = 1 + 1/360): 434591 vectors, 293102 near-degenerate, 34.1s
+(a) non-near-degenerate: 141489 (value -24: 75419, value 0: 66070); failures: 0 []
+(b) near-degenerate: max unpatched value 1386, min #patched 1, max positive part 1516; (1*g_eta) > 0 with K=4523: 0, with K=5: 0

@@ -1,0 +1,1 @@
+Lemma P eta=1/480 N=960 S=960: 1113870 vectors; not near-degenerate 507038 (values [(-24, 290360), (0, 216678)]), near-degenerate 606832; (a) failures 0 []; (b) K=4523 failures (value>=0) 0; K=5 failures (value>0) 0 []; max unpatched value on near-degenerate 4290; 63.1s

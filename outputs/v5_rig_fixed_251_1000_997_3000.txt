@@ -1,0 +1,3 @@
+theta=251/1000, T=997/3000: 8 vertices, 4 simplices, triangulation volume 138523972667/279936000000000000 = 4.948415804576760e-07
+GM rule s=6 (degree 13), 462 nodes, sum|w| = 165.516; max error on monomials of degree <= 13: 0.0
+pieces 127; V5 in [0.001622417845960, 0.001622417851841]; 1 - 24 V5 in [0.961061971555812, 0.961061971696970]  (width 1.41e-10, 81.8 s)

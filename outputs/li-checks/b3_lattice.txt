@@ -1,0 +1,7 @@
+lattices tested: 13163 (primes 5..300000; p == 1 mod 3 only below 2000)
+min lambda_1/p = 0.01703 at (p, r, shortest vector) = (133631, 55701, (1025, 2032))
+min lambda_1/p^(2/3) = 0.82205 at (1777, 1118, (33, 116))   (provable lower bound 3^(-1/3) = 0.69336 in max-norm)
+number with lambda_1 < p/10: 110
+real 0.16
+user 0.15
+sys 0.01

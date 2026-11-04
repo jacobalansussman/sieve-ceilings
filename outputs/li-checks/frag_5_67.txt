@@ -1,0 +1,2 @@
+frag: tau=0.074627 tested 2283 points of J, 1945 pass the 2-piece test; multi-piece fragmentations found for 2-piece failures: 0
+frag: tau=0.074500 tested 2277 points of J, 1941 pass the 2-piece test; multi-piece fragmentations found for 2-piece failures: 0

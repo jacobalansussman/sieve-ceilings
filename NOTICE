@@ -1,0 +1,10 @@
+Sharp constants from Ford-Maynard sieve theory (sieve-ceilings)
+Copyright 2026 Jacob Sussman
+
+The paper in paper/ (paper.tex, paper.pdf, refs.bib) is licensed under the Creative Commons Attribution 4.0
+International License (see paper/LICENSE). The scripts and the other files are licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Apart from the standard licence texts, every file here was written for this work by Jacob Sussman with the help
+of AI agents (Anthropic's Claude), as described in README.md. The short quotations from the papers of J. Merikoski,
+of K. Ford and J. Maynard, and of X. Li in paper/paper.tex are attributed where they appear.

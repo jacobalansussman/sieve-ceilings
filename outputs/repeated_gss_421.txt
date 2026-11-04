@@ -1,0 +1,10 @@
+N=421: invisible shapes 53208; with a repeated part 11648 (of which 188 have no repeated part with 2y<=3/4)
+  divisor sum > 0: 1255 (of which 0 not covered by the p^2 Type I repair)
+  example parts/N (36, 36, 349) divisor sum 1 vector sum 0 covered
+  example parts/N (37, 37, 347) divisor sum 1 vector sum 0 covered
+  example parts/N (37, 52, 52, 52, 52, 176) divisor sum 5 vector sum 0 covered
+  example parts/N (37, 52, 52, 52, 53, 175) divisor sum 4 vector sum 0 covered
+  example parts/N (38, 38, 345) divisor sum 1 vector sum 0 covered
+  example parts/N (38, 51, 52, 52, 52, 176) divisor sum 4 vector sum 0 covered
+  example parts/N (38, 51, 52, 52, 53, 175) divisor sum 2 vector sum 0 covered
+  example parts/N (38, 52, 52, 52, 52, 175) divisor sum 5 vector sum 0 covered

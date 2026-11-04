@@ -1,0 +1,16 @@
+g [149/2000, 5/67] n1 200000 n2 600  upper bounds: I3 <= 0.0125846  J <= 0.1204234  Q' <= 0.0026296
+lower bound (dims <= 4): 1 - 2(I3+J) - 1.5 Q' >= 0.730039
+python3 -I scripts/li_pl_rig_u.py 149/2000 5/67 20000  0.43s user 0.01s system 97% cpu 0.447 total
+g [149/2000, 5/67] n1 100000  J_H <= 0.1026734 (rigorous upper sum)   J_H ~ 0.1026633 (midpoint float)   superset J ~ 0.1204184 (midpoint)
+python3 -I scripts/li_J_exact_u.py 149/2000 5/67   29.36s user 0.09s system 99% cpu 29.646 total
+d 6 g in [149/2000, 5/67] W0 1/256 boxes 41205 surviving 14318 mu upper bound <= 2.213566e-05
+python3 -I scripts/bb_measure.py (6 149/2000 5/67 1/256, then 5 149/2000 5/67 1/256)    20.52s user 0.07s system 99% cpu 20.773 total
+d 5 g in [149/2000, 5/67] W0 1/256 boxes 36287 surviving 15161 mu upper bound <= 1.055091e-03
+python3 -I scripts/bb_measure.py (6 149/2000 5/67 1/256, then 5 149/2000 5/67 1/256)    9.38s user 0.03s system 99% cpu 9.438 total
+g [149/2000, 5/67] n1 400000 n2 800  upper bounds: I3 <= 0.0125845  J <= 0.1204209  Q' <= 0.0025711
+lower bound (dims <= 4): 1 - 2(I3+J) - 1.5 Q' >= 0.730133
+d 5 g in [149/2000, 5/67] W0 1/512 boxes 408873 surviving 179988 mu upper bound <= 7.555967e-04
+python3 -I scripts/bb_measure.py 5 149/2000  98.74s user 0.32s system 99% cpu 1:39.48 total
+tau in [149/2000, 5/67]: V_PL(tau) >= 0.763784
+tau in [149/2000, 5/67]: V_PL(tau) >= 0.763784
+tau in [149/2000, 5/67]: tier-1 value (superset J) >= 0.728289

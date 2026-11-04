@@ -1,0 +1,82 @@
+# How to cite this repository.
+cff-version: 1.2.0
+message: "If you use these results or the programs, please cite the paper."
+type: software
+title: "Sharp constants from Ford-Maynard sieve theory: primes of the form x^2 + (y^2 + 1)^2 and x^3 + 2y^3"
+authors:
+  - family-names: Sussman
+    given-names: Jacob
+repository-code: "https://github.com/jacobalansussman/sieve-ceilings"
+date-released: "2026-11-03"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+abstract: >-
+  Merikoski proved that there are infinitely many primes of the form x^2 + (y^2 + 1)^2 and that, in Merikoski's weighted
+  count, at least 0.6 times the expected number of them lie in (X, 2X]. This paper shows that Merikoski's Type I and Type II
+  estimates give the constant 1 - 24 I_5 - epsilon for every epsilon > 0, where 1 - 24 I_5 = 0.963602464...,
+  and that this constant is best possible for this information in the framework of Ford and Maynard: an explicit
+  sequence removes the products of five primes below X^(1/4) whose pairwise products all exceed X^(1/3). The
+  transfer of the upper bound from Ford and Maynard's model to Merikoski's exact setting is argued, not written
+  out in full. A last section treats Xiannan Li's primes x^3 + 2y^3 with y about x^(1-g), 0 < g < 5/67: in Ford and
+  Maynard's model a Legendre sieve with one patch gives at least 0.7637 times the expected count (not shown to be
+  best possible); the step to Li's own estimates is outlined, not proved. The computer checks are Python programs
+  with exact arithmetic or rigorous error bounds. I did this work with the help of AI agents (Anthropic's Claude);
+  no person has yet read the proofs line by line.
+keywords:
+  - sieve theory
+  - primes represented by polynomials
+  - Harman sieve
+  - Type I and Type II estimates
+preferred-citation:
+  type: article
+  title: "Sharp constants from Ford-Maynard sieve theory: primes of the form x^2 + (y^2 + 1)^2 and x^3 + 2y^3"
+  authors:
+    - family-names: Sussman
+      given-names: Jacob
+  year: 2026
+  url: "https://github.com/jacobalansussman/sieve-ceilings"
+references:
+  - type: article
+    title: "The polynomials X^2 + (Y^2 + 1)^2 and X^2 + (Y^3 + Z^3)^2 also capture their primes"
+    authors:
+      - family-names: Merikoski
+        given-names: Jori
+    journal: "Proceedings of the London Mathematical Society"
+    volume: 127
+    issue: 4
+    start: 1057
+    end: 1133
+    year: 2023
+    doi: 10.1112/plms.12557
+  - type: article
+    title: "On the theory of prime-producing sieves"
+    authors:
+      - family-names: Ford
+        given-names: Kevin
+      - family-names: Maynard
+        given-names: James
+    year: 2024
+    url: "https://arxiv.org/abs/2407.14368"
+  - type: article
+    title: "Prime values of a sparse polynomial sequence"
+    authors:
+      - family-names: Li
+        given-names: Xiannan
+    journal: "Duke Mathematical Journal"
+    volume: 171
+    start: 101
+    end: 208
+    year: 2022
+    doi: 10.1215/00127094-2021-0014
+  - type: article
+    title: "Primes represented by x^3 + 2y^3"
+    authors:
+      - family-names: Heath-Brown
+        given-names: D. R.
+    journal: "Acta Mathematica"
+    volume: 186
+    start: 1
+    end: 84
+    year: 2001
+    doi: 10.1007/BF02392715

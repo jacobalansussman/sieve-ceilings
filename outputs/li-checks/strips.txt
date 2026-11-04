@@ -1,0 +1,17 @@
+g=5/67 nstrips=100000
+  I3  <= 0.0125849   (midpoint float 0.0125844)
+  J_H <= 0.1026783   (midpoint float 0.1026633)
+  J superset <= 0.1204330   (float 0.1204184)
+  dims<=3 cost 2(I3+J_H) <= 0.2305264
+real 42.91
+g=149/2000 nstrips=100000
+  I3  <= 0.0125420   (midpoint float 0.0125414)
+  J_H <= 0.1023353   (midpoint float 0.1023203)
+  J superset <= 0.1201990   (float 0.1201843)
+  dims<=3 cost 2(I3+J_H) <= 0.2297545
+real 45.03
+g=1/14 nstrips=20000
+  I3  <= 0.0115270   (midpoint float 0.0115246)
+  J_H <= 0.0942598   (midpoint float 0.0941883)
+  J superset <= 0.1146212   (float 0.1145492)
+  dims<=3 cost 2(I3+J_H) <= 0.2115736

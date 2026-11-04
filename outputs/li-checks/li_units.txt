@@ -1,0 +1,27 @@
+Units: calX.  Expected count = calX/3.  Share of expected = 3 * value.
+tau = g = 5/67
+  S31 = 0.05550  S32 = 0.00105  upper S3(A) = 0.24267  -> c3 = -0.18612  (Li prints -0.187)
+  S5 truth = 0.03319  upper = 0.22092 -> c5 = -0.18772  (Li prints -0.172)
+  c5 with truth over [3/2(1-tau),3/2] but upper over [3/2-tau,3/2] = -0.17107
+  uncovered range [3/2(1-tau), 3/2-tau): truth - upper = -0.08567  (= -0.2570 of expected)
+  nu S6(B) = 0.07918  (Li bound 0.088)
+  S7: truth 0.01660 upper 0.04881 -> c7 = -0.03221  (Li: 0.114 - 0.238 = -0.124)
+  nu S8(B) = 0.00002  (Li bound 0.037)
+  total (ranges as printed) = -0.48525 calX = -1.4558 x expected
+  total with gap charged    = -0.57092 calX = -1.7128 x expected
+  Li printed sum c3+c5 = 0.359 calX = 1.077 x expected; all five 0.608 calX = 1.824 x expected
+
+tau(=g) scan: total loss in units of the expected count (method closes when < 1)
+  tau=0.0300  c3=-0.0702 c5=-0.0700 c6=-0.0346 c7=-0.0019 c8=-0.0000 gap=-0.0338 | loss/E printed-ranges 0.5304, with gap 0.6317
+  tau=0.0400  c3=-0.0949 c5=-0.0949 c6=-0.0452 c7=-0.0047 c8=-0.0000 gap=-0.0452 | loss/E printed-ranges 0.7190, with gap 0.8546
+  tau=0.0450  c3=-0.1076 c5=-0.1076 c6=-0.0503 c7=-0.0067 c8=-0.0000 gap=-0.0510 | loss/E printed-ranges 0.8166, with gap 0.9695
+  tau=0.0460  c3=-0.1101 c5=-0.1102 c6=-0.0513 c7=-0.0072 c8=-0.0000 gap=-0.0521 | loss/E printed-ranges 0.8364, with gap 0.9928
+  tau=0.0470  c3=-0.1127 c5=-0.1128 c6=-0.0523 c7=-0.0077 c8=-0.0000 gap=-0.0533 | loss/E printed-ranges 0.8563, with gap 1.0162
+  tau=0.0500  c3=-0.1204 c5=-0.1206 c6=-0.0553 c7=-0.0093 c8=-0.0000 gap=-0.0567 | loss/E printed-ranges 0.9167, with gap 1.0870
+  tau=0.0530  c3=-0.1281 c5=-0.1285 c6=-0.0583 c7=-0.0111 c8=-0.0000 gap=-0.0602 | loss/E printed-ranges 0.9781, with gap 1.1588
+  tau=0.0540  c3=-0.1307 c5=-0.1311 c6=-0.0593 c7=-0.0118 c8=-0.0000 gap=-0.0614 | loss/E printed-ranges 0.9988, with gap 1.1830
+  tau=0.0550  c3=-0.1333 c5=-0.1338 c6=-0.0603 c7=-0.0125 c8=-0.0000 gap=-0.0626 | loss/E printed-ranges 1.0196, with gap 1.2073
+  tau=0.0600  c3=-0.1465 c5=-0.1472 c6=-0.0652 c7=-0.0163 c8=-0.0000 gap=-0.0684 | loss/E printed-ranges 1.1256, with gap 1.3308
+  tau=0.0650  c3=-0.1598 c5=-0.1608 c6=-0.0700 c7=-0.0209 c8=-0.0000 gap=-0.0743 | loss/E printed-ranges 1.2348, with gap 1.4577
+  tau=0.0700  c3=-0.1734 c5=-0.1747 c6=-0.0748 c7=-0.0264 c8=-0.0000 gap=-0.0802 | loss/E printed-ranges 1.3477, with gap 1.5883
+  tau=0.0746  c3=-0.1861 c5=-0.1877 c6=-0.0792 c7=-0.0322 c8=-0.0000 gap=-0.0857 | loss/E printed-ranges 1.4558, with gap 1.7128

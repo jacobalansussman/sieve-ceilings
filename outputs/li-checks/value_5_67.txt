@@ -1,0 +1,13 @@
+value: tau=0.074627 theta=0.358209 T=0.462687 nu=0.104478
+  k=3 F=-2 class (I3 + J) = 0.1330028;  J = 0.1204184;  I3 = 0.0125844   [quadrature, n_outer=40000]
+  J (2-D grid) = 0.120418;  J_H = mu(J & C(R)) = 0.102663;  J - J_H = 0.017755   [quadrature in y1, exact pieces in y2]
+  k=4: int_S F dmu = -0.0036229 +- 0.0000395  (hits in S: 133973 of 2000000)
+  k=5: int_S F dmu = -0.0006250 +- 0.0000058  (hits in S: 14123 of 2000000)
+  k=6: int_S F dmu = -0.0000469 +- 0.0000012  (hits in S: 1578 of 2000000)
+  k=7: hits in S: 0 of 500000
+  k=8: hits in S: 0 of 500000
+  k=9: hits in S: 0 of 500000
+  tier 1 (float) = 0.72970;  tier 2 (float) = tier 1 + 2(J - J_H) = 0.76521
+real 23.54
+user 23.50
+sys 0.03

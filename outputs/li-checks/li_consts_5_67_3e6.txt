@@ -1,0 +1,12 @@
+tau = gamma = 0.074627   (units: calX = sigma0 eta^2 XY/log X; expected count = calX/3)
+c3: truth S31 0.05550 + S32 0.00105, A-upper 0.24267  =>  c3 = -0.18612   (Li prints -0.187)
+c5: truth 0.03319, A-upper 0.22092  =>  c5 = -0.18772   (Li prints -0.172)
+    truth over [3/2(1-t),3/2] 0.04984 minus upper over [3/2-t,3/2] => -0.17107
+c6: nu S6(B) = 0.07918  =>  -nu S6(B) = -0.07918   (Li prints -0.088)
+c7: truth 0.01653 +- 0.00005, A-upper 0.04864 +- 0.00014 => c7 = -0.03210   (Li prints -0.124 = 0.114 - 0.238)
+c8: nu S8(B) = 0.000020   (Li prints -0.037)
+gap [3/2(1-t), 3/2-t): truth 0.01665, A-upper 0.10232, loss 0.08567
+printed total -0.608 calX = -1.8240 x expected;  recomputed total -0.48514 calX = -1.4554 x expected
+with the gap charged: -0.57081 calX = -1.7124 x expected
+normalisation-free: c3 + c5 (recomputed) = -0.37384 calX = -1.1215 x expected; printed c3 + c5 = -0.359 calX = -1.077 x expected
+Li's printed bound pi(A) >= 0.392 calX = 1.176 x expected count (conjecture: pi(A) ~ calX/3)

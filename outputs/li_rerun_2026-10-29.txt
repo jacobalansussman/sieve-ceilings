@@ -1,0 +1,68 @@
+Rerun of 29 October 2026 on a laptop (Python 3.9), from the repository's top folder, python3 -I -B; times in seconds
+== scripts/li_pl_combine3.py
+tau in [149/2000, 5/67]: V_PL(tau) >= 0.763784
+tau in [149/2000, 5/67]: tier-1 value (superset J) >= 0.728289
+(about 0 s)
+== scripts/bb.py 7 0 5/67
+d 7 g in [0, 5/67] boxes 1143 EMPTY
+(about 1 s)
+== scripts/bb.py 8 0 5/67
+d 8 g in [0, 5/67] boxes 549 EMPTY
+(about 0 s)
+== scripts/bb.py 9 0 5/67
+d 9 g in [0, 5/67] boxes 339 EMPTY
+(about 1 s)
+== scripts/bb_measure.py 6 149/2000 5/67 1/256
+d 6 g in [149/2000, 5/67] W0 1/256 boxes 41205 surviving 14318 mu upper bound <= 2.213566e-05
+(about 14 s)
+== scripts/li_J_exact_u.py 149/2000 5/67 100000
+g [149/2000, 5/67] n1 100000  J_H <= 0.1026734 (rigorous upper sum)   J_H ~ 0.1026633 (midpoint float)   superset J ~ 0.1204184 (midpoint)
+(about 21 s)
+== scripts/li-checks/combine.py 47117973558670062/18446744073709551616
+Q' used = 2.5542705e-03
+tier 2: V_PL >= 0.763799
+tier 1: V_PL >= 0.728289
+(about 0 s)
+== scripts/li-checks/params_check.py
+tau = 5/67 = 0.074627
+   theta: 24/67 = 0.358209
+   T: 31/67 = 0.462687
+   nu: 7/67 = 0.104478
+   gamma_model=1-theta: 43/67 = 0.641791
+   T - theta == nu: True
+   (a) 1-2T = tau < nu: True
+   (b) 5nu > 1/2: True
+   (c1) T + 6nu > 1: True
+   (c2) 1 - theta + 6nu > 1: True
+   floor(1/nu): 9
+   Li n>=4: 5(1+t)/4 <= 3/2(1-t): True
+   Q0: 0<gamma<1, 0<=theta<1/2, 0<nu<=1-theta: True
+   1-T (max Type I divisor in (TI)) = (1+t)/2: 36/67 = 0.537313
+   q < c/2 < 1/4 < theta: True
+   3T/2 > 1/2 (two-piece lemma): True
+tau = 149/2000 = 0.074500
+   theta: 2149/6000 = 0.358167
+   T: 1851/4000 = 0.462750
+   nu: 251/2400 = 0.104583
+   gamma_model=1-theta: 3851/6000 = 0.641833
+   T - theta == nu: True
+   (a) 1-2T = tau < nu: True
+   (b) 5nu > 1/2: True
+   (c1) T + 6nu > 1: True
+   (c2) 1 - theta + 6nu > 1: True
+   floor(1/nu): 9
+   Li n>=4: 5(1+t)/4 <= 3/2(1-t): True
+   Q0: 0<gamma<1, 0<=theta<1/2, 0<nu<=1-theta: True
+   1-T (max Type I divisor in (TI)) = (1+t)/2: 2149/4000 = 0.537250
+   q < c/2 < 1/4 < theta: True
+   3T/2 > 1/2 (two-piece lemma): True
+g=0.00000 tau=0.07450: level (2-g)/3=0.66667 > 1-theta=0.64183: True; (TI) FL margin (2-g)/3-(1+tau)/2 = 0.12942
+g=0.07000 tau=0.07450: level (2-g)/3=0.64333 > 1-theta=0.64183: True; (TI) FL margin (2-g)/3-(1+tau)/2 = 0.10608
+g=0.07450 tau=0.07456: level (2-g)/3=0.64183 > 1-theta=0.64181: True; (TI) FL margin (2-g)/3-(1+tau)/2 = 0.10455
+g=0.01000: tau_Li=0.04231, tau=0.07450, in [0.0745,5/67): True, tau>g: True, tau>=tau_Li: True
+g=0.07000: tau_Li=0.07231, tau=0.07450, in [0.0745,5/67): True, tau>g: True, tau>=tau_Li: True
+g=0.07437: tau_Li=0.07450, tau=0.07450, in [0.0745,5/67): True, tau>g: True, tau>=tau_Li: True
+g=0.07440: tau_Li=0.07451, tau=0.07451, in [0.0745,5/67): True, tau>g: True, tau>=tau_Li: True
+g=0.07460: tau_Li=0.07461, tau=0.07461, in [0.0745,5/67): True, tau>g: True, tau>=tau_Li: True
+B3 example: 1025^3 + 2*2032^3 = 17857244161 ; 133631^2 = 17857244161 ; shortest/p = 0.017031109725803614
+(about 0 s)

@@ -1,0 +1,1 @@
+Lemma G lattice N=421: 53208 vectors of H_over(P0) (all generic); values [(-24, 17745), (0, 35463)]; failures 0 []; 1.1s
