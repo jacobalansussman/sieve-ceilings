@@ -8,9 +8,7 @@ authors:
     given-names: Jacob
 repository-code: "https://github.com/jacobalansussman/sieve-ceilings"
 date-released: "2026-11-03"
-license:
-  - CC-BY-4.0
-  - Apache-2.0
+license-url: "https://github.com/jacobalansussman/sieve-ceilings#licence"
 abstract: >-
   Merikoski proved that there are infinitely many primes of the form x^2 + (y^2 + 1)^2 and that, in Merikoski's weighted
   count, at least 0.6 times the expected number of them lie in (X, 2X]. This paper shows that Merikoski's Type I and Type II

@@ -2,8 +2,7 @@ Sharp constants from Ford-Maynard sieve theory (sieve-ceilings)
 Copyright 2026 Jacob Sussman
 
 The paper in paper/ (paper.tex, paper.pdf, refs.bib) is licensed under the Creative Commons Attribution 4.0
-International License (see paper/LICENSE). The scripts and the other files are licensed under the Apache License,
-Version 2.0 (see LICENSE).
+International License (see paper/LICENSE). The original scripts and other material outside paper/ in the current revision are licensed under MITNC-1.0 (see LICENSE), except material covered by separate notices. Previously released copies remain available under their original terms, including the Apache-2.0 grant at commit 976a39689c609a753267058696304520d9032a36.
 
 Apart from the standard licence texts, every file here was written for this work by Jacob Sussman with the help
 of AI agents (Anthropic's Claude), as described in README.md. The short quotations from the papers of J. Merikoski,

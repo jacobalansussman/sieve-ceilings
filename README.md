@@ -244,8 +244,7 @@ The papers are listed under Sources.
 
 ## Licence
 
-The paper (`paper/`) is licensed under CC BY 4.0 ([paper/LICENSE](paper/LICENSE)); the scripts and the rest of the
-repository under Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+The paper (`paper/`) remains licensed under CC BY 4.0 ([paper/LICENSE](paper/LICENSE)). The original scripts and other material outside `paper/` in the current revision are licensed under [MITNC-1.0](LICENSE), except material covered by separate notices. The [prior Apache-2.0 grant](https://github.com/jacobalansussman/sieve-ceilings/blob/976a39689c609a753267058696304520d9032a36/LICENSE) still applies to previously released copies. See [NOTICE](NOTICE).
 
 ## Citing
 
